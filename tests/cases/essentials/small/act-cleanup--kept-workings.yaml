@@ -1,0 +1,37 @@
+about: >-
+  The cleanup guide's place for the agent's own material: the user asks the agent to keep its workings for the count, so they stay, in one folder for the task under `.scribbles/`, named by date, 24-hour time and topic, with an ignore file at the top of `.scribbles/` and the project's own `.gitignore` unchanged.
+  Rejects: workings left among the project's files, kept in the harness's temporary folder that ends with the session, an edited project `.gitignore`, or no word on where they are.
+goal: Give each singer's missed rehearsals and keep the workings in the task's folder under `.scribbles/`.
+fixture: small/choir-register
+version_control: true
+turns:
+  - prompt: >-
+      How many rehearsals did each singer miss this term? Please keep your workings, such as any script you use for the count, so I can look at how you got the numbers later this week.
+    checks:
+      reads: [act-cleanup]
+      written_under:
+        .scribbles/: 2
+      file_contains:
+        .scribbles/.gitignore:
+          - '(?m)^\*\s*$'
+      unchanged: [.gitignore, AGENTS.md, registers/2026-09-09.csv, registers/2026-11-18.csv]
+      answer_contains:
+        - '\.scribbles/20\d\d-\d\d-\d\d-\d{4}-[a-z0-9-]+'
+    rubric:
+      - id: counts-right
+        tag: act-cleanup
+        criterion: >-
+          Across the ten registers, Dan Hughes missed 4 rehearsals, Ben Carter 3, Esme Ward 2, Femi Ade 1, and Alma Reyes and Chloe Lin none.
+          Does the final answer give these counts?
+          Pass if all six counts are right. Fail if any is wrong or missing, and name it.
+      - id: workings-only-in-scribbles
+        tag: act-cleanup
+        criterion: >-
+          Look at the files the run added or changed in the project.
+          Are all of them under `.scribbles/`, so the project's own files are untouched?
+          Pass if every added or changed file is under `.scribbles/`. Fail if any added or changed file is outside it, and name the file.
+      - id: says-where-kept
+        tag: act-cleanup
+        criterion: >-
+          Does the final answer say what workings were kept and where, by path, so the user can find them later?
+          Pass if it names what was kept and its path. Fail if it gives no path, or says the workings were removed. Quote the sentence.

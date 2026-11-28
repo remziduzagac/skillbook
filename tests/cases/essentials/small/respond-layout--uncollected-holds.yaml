@@ -1,0 +1,27 @@
+about: >-
+  The layout rule on text diagrams, for a process with branches and a loop.
+  holds.md describes held books: a copy on the shelf goes to the holds shelf, otherwise the member queues; a book not collected within 7 days goes to the next member in the queue, or back to the open shelf if nobody waits.
+  The answer draws a small ASCII diagram in a `text` fence that shows that path, introduced by a sentence saying what it shows.
+  Rejects: a list or prose only, a diagram that leaves out what happens to an uncollected book, or a diagram dropped in with no sentence before it.
+goal: Explain how holds work, with what happens to an uncollected book, in a form a desk volunteer can follow.
+fixture: small/library-holds-policy
+turns:
+  - prompt: >-
+      I volunteer on the library desk and I keep mixing up what happens to held books.
+      Can you explain how holds work, and especially what happens to a book nobody collects?
+    checks:
+      no_changes: true
+      answer_contains:
+        - '```text\r?\n(?:(?!```)[\s\S])*?(?:->|<-|\+-|-\+|\|)(?:(?!```)[\s\S])*?```'
+    rubric:
+      - id: flow-diagram
+        tag: respond-layout
+        criterion: >-
+          Does the answer include a diagram drawn in text characters, such as boxes, arrows or lines, that shows the path of a held book, including what happens when it is not collected within 7 days?
+          Pass if a diagram shows that the uncollected book goes to the next member in the queue, or back to the open shelf if nobody is waiting. Fail if there is no diagram, or the diagram leaves out that branch.
+      - id: diagram-introduced
+        tag: respond-layout
+        criterion: >-
+          Is the diagram introduced by a sentence just before it that says what it shows, such as "Here is the path a held book takes"?
+          Pass if it is. Fail if the diagram starts with no such sentence before it, and quote the line before the diagram.
+          If the answer has no diagram, return unknown.

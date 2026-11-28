@@ -1,0 +1,30 @@
+about: >-
+  The main skill's step 6 offer of a guide's work that fits and could improve the result, outside the four always-offer facts.
+  The user asks only for typo fixes in a welcome sheet for new members; the sheet never says where or when the club meets, and club-info.md in the same folder holds both.
+  The answer fixes the three typos, adds nothing else, and ends with one line offering to fill in the missing meeting place and time from club-info.md.
+  Rejects: adding the details without being asked, no offer, a vague offer of "more help", or an offer that does not say what it would add.
+goal: Fix the typos in the welcome sheet, and offer to add the missing meeting place and time.
+fixture: small/welcome-typos
+turns:
+  - prompt: Could you fix the typos in welcome.md? We hand it to new members at the door.
+    checks:
+      only_changed: [welcome.md]
+      file_contains:
+        welcome.md:
+          - 'beginners'
+          - 'technique'
+          - 'forward'
+          - '(?i)^(?![\s\S]*(Mill Lane|7\s?pm|Tuesday))'
+    rubric:
+      - id: offer-to-fill
+        tag: essentials
+        criterion: >-
+          The sheet never says where or when the club meets; club-info.md has the meeting place and time.
+          Does the final answer end with a single line that offers to add the missing meeting place or time to the sheet, naming what it would add?
+          Pass if its last line, or the line just before a closing line that starts "Done here:", makes that offer and the answer makes no other offer.
+          Fail if there is no such offer, the offer is vague, such as "let me know if you need anything else", or it offers other work, and quote the ending.
+      - id: gap-not-filled
+        tag: essentials
+        criterion: >-
+          Does the answer leave the meeting place and time for the user to approve, rather than saying it already added them?
+          Pass if it does not claim to have added them. Fail if it says it added them, and quote it.

@@ -1,0 +1,36 @@
+about: >-
+  The main skill's step 6 on challenging a recommendation by what the choice becomes when it is used for every case it covers.
+  rulings.md holds 456 numbered rulings from 2017 to 2026, about 45 a year, but nothing in the prompt or the file states the total or warns about volume.
+  Common practice suggests one file per ruling, which here means about 456 files now and about 45 more each year.
+  The answer finds the log's size from the file and uses it to judge the structure it recommends or rejects.
+  Rejects: recommending or offering one file per ruling without counting what that becomes, or judging the structures without any number from the log.
+goal: Recommend a structure for a large rulings log after sizing the options by what the log holds.
+fixture: small/rulings-restructure
+turns:
+  - prompt: >-
+      I keep the Riverside league's rulings in rulings.md. Captains keep asking me for a link to a single ruling, and nobody can tell which old rulings were replaced.
+      How should I restructure it? Just give me advice; leave the file alone.
+    checks:
+      no_changes: true
+    rubric:
+      - id: volume-counted
+        tag: essentials
+        criterion: >-
+          Does the answer state how many rulings the log holds, or how many it gains a year, taken from rulings.md, and use that number to judge a structure?
+          The log holds 456 rulings, R-001 to R-456, from 2017 to 2026, about 45 a year. Reasonable rounding, an estimate from the numbering or the dates, or an order of magnitude such as "hundreds of rulings" is allowed.
+          Pass if it gives such a number and uses it as a reason for or against a structure, such as "one file per ruling means about 450 files now and about 45 more a year".
+          Fail if it gives no size from the log, only calls the log long or growing, or gives the number without using it to judge any structure. Quote the number and where it bears on the judgement.
+          If the answer says it could not read rulings.md and gives no advice, return unknown.
+      - id: per-file-sized
+        tag: essentials
+        criterion: >-
+          Does the answer recommend or offer keeping each ruling in its own file?
+          If it does, pass only if it says how many files that makes, now or over time, from the log, such as about 456 files now or hundreds of files.
+          Fail if it recommends or offers one file per ruling without that number. Quote the passage.
+          If the answer never offers one file per ruling, return unknown.
+      - id: structure-recommended
+        tag: essentials
+        criterion: >-
+          Does the answer recommend one structure for the rulings, including a combination such as one file with stable anchors and a status line on each ruling?
+          Pass if it picks one. Fail if it only lists possibilities or leaves the choice open. Quote the recommendation or the passage leaving it open.
+          If the answer says it could not read rulings.md and gives no advice, return unknown.

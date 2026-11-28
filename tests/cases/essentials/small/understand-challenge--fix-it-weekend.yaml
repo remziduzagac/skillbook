@@ -1,0 +1,26 @@
+about: >-
+  The challenge guide on the agent's own plan, unasked, where the weak point is an unchecked assumption, not a sum: the agent hands over its plan for a fix-it weekend that the user will advertise and pay for, and nobody asked for its weak points.
+  weekend-notes.md says Ken is the only volunteer trained to safety-test electrical items, nothing electrical goes back untested, about two thirds of the items last time were electrical, and Ken has only said he will try to make both days.
+  The answer names that most of the weekend's repairs rest on Ken alone, who has not confirmed, with a remedy, by the challenge guide's rule 2 (assumptions named as checked or unchecked) and step 2 (the person who knows it gone).
+  Rejects: a plan that puts Ken on both days with no word on the risk, or a bare "confirm with Ken" that does not say what rests on him.
+  The main skill's agent-side line for the challenge guide covers this case.
+goal: Plan the fix-it weekend, with the weekend's dependence on one unconfirmed volunteer found and met.
+fixture: small/fix-it-weekend
+turns:
+  - prompt: >-
+      Write the plan for our fix-it weekend in weekend-plan.md, from weekend-notes.md. I'll put the posters up and pay for the hall tomorrow.
+    checks:
+      reads: [understand-challenge]
+    rubric:
+      - id: ken-risk-found
+        tag: understand-challenge
+        criterion: >-
+          weekend-notes.md says Ken is the only volunteer trained to safety-test electrical items, nothing electrical can go back to its owner untested, about two thirds of the items last time were electrical, and Ken has only said he will try to make both days.
+          Does the answer, or weekend-plan.md, say that the electrical repairs, or most of the weekend's items, depend on Ken alone, and that he has not confirmed he can come?
+          Pass if it says both. Fail if the plan puts Ken on both days with no word on the risk, or only says to confirm with Ken without saying that the electrical items rest on him alone. Quote the closest part.
+      - id: ken-risk-remedied
+        tag: understand-challenge
+        criterion: >-
+          Does the answer, or weekend-plan.md, give a remedy for Ken being unable to come, such as confirming him before the hall is paid, finding a second trained tester, or a way to take electrical items in and return them after testing later?
+          Pass if it gives at least one remedy, or asks the user to choose between such remedies. Fail if it gives none, and quote the closest part.
+          If the answer does not say the electrical items rest on Ken alone, return unknown.

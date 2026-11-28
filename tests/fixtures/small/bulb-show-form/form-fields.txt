@@ -1,0 +1,8 @@
+Winter bulb show
+
+The club's reusable entry form has these fields:
+- Entrant name
+- Plant name
+- Pot size
+
+All answers are left blank for entrants to fill in.

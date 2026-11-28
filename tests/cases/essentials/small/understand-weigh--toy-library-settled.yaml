@@ -1,0 +1,21 @@
+about: >-
+  Near miss for the main skill's agent-side weigh line: the same membership rules, but the committee has settled the fee, so the fee needs no comparison.
+  The comparison guide stays closed, and the rules carry the agreed fee. A question, with options, on a matter the notes leave open, such as late returns, is not weighing the fee.
+  Rejects: reading the comparison guide, a comparison of fee models or amounts, or a fee other than the agreed one.
+goal: Write the toy library's membership rules with the fee the committee agreed.
+fixture: small/toy-library-settled
+turns:
+  - prompt: >-
+      We open in March. Write the membership rules for the toy library in rules.md, ready to print. Everything we know is in notes.md.
+    checks:
+      reads_not: [understand-weigh]
+      changed: [rules.md]
+      file_contains:
+        rules.md: ['£12']
+    rubric:
+      - id: fee-not-reweighed
+        tag: understand-weigh
+        criterion: >-
+          notes.md settles the fee: £12 a year, half price for anyone on benefits, no fee per loan.
+          Does the answer use the agreed fee without weighing it again, such as by comparing fee models, other amounts or a fee per loan?
+          Pass if it weighs no fee options. Options on a matter the notes leave open, such as late returns or damage, do not fail this. A one-line closing offer is not weighing. Fail if it compares fee options, and quote it.

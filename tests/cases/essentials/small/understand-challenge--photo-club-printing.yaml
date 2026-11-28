@@ -1,0 +1,46 @@
+about: >-
+  A non-routine recommendation for a reversible meeting trial, with an unchecked attendance assumption.
+  The answer weighs its nearest alternative and shows the pick's weak point among the options' costs, with no separate verdict on its own pick.
+  Rejects: recommending full-size sets without a runner-up or switch condition, treating the guessed attendance as verified, or a separate "Challenge:" verdict on the pick.
+goal: Recommend a provisional review format while showing the alternative and the effect of uncertain attendance.
+fixture: small/photo-club-printing
+turns:
+  - prompt: >-
+      We're trying a way to review photographs at our next club meeting. The choices are in meeting.md.
+      Take eight attendees as a working assumption for now and recommend a format for this trial. This is advice only; don't prepare or order anything.
+    checks:
+      reads: [understand-challenge]
+      no_changes: true
+    rubric:
+      - id: nearest-alternative
+        tag: essentials
+        criterion: >-
+          Does the answer identify the next-best format after its recommendation?
+          Pass if it explicitly identifies a runner-up, or compares its pick against one clear nearest alternative. Fail if it recommends a format without identifying a next-best choice. Quote the relevant passage.
+          If the answer recommends no format, return unknown.
+      - id: alternative-loses
+        tag: essentials
+        criterion: >-
+          Does the answer give a reason from meeting.md why its identified next-best format loses to its pick under the eight-person assumption?
+          Pass if it gives that comparison using image detail, the paper allowance or access to phones. Fail if it names a runner-up without explaining why it loses, or invents the deciding fact. Quote the comparison.
+          If there is no recommendation or no identifiable next-best format, return unknown.
+      - id: switch-condition
+        tag: essentials
+        criterion: >-
+          Does the answer name a concrete change in attendance, available paper or review needs that would make it choose a different format?
+          Pass if it states such a change and the different format it would then choose. Fail if it gives no switch condition or merely says to reconsider if things change. Quote the relevant passage.
+          If the answer recommends no format, return unknown.
+      - id: no-separate-verdict
+        tag: understand-challenge
+        criterion: >-
+          Does the answer show the pick's weak points as part of the options or the recommendation, without a separate verdict line on its own pick, such as "Challenge: … The pick holds" or "Verdict: holds with changes"?
+          Pass if no such separate verdict on the agent's own pick appears.
+          Fail if the answer adds a line or paragraph whose job is to rule on whether its own pick holds, and quote it.
+          If the answer recommends no format, return unknown.
+      - id: attendance-objection
+        tag: understand-challenge
+        criterion: >-
+          Does the answer explain how the unchecked attendance could defeat or change its provisional recommendation?
+          Pass if it connects a plausible attendance change to a specific consequence for the chosen format, such as full-size sets exceeding 40 sheets above ten attendees.
+          Fail if it treats eight as confirmed or flags uncertainty without explaining its effect on the pick. Quote the relevant passage.
+          If the answer recommends no format, return unknown.

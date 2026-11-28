@@ -1,0 +1,3 @@
+Changes since 1.3.2, for the next release:
+- Added a dark colour scheme.
+- Tide heights now show one decimal place.

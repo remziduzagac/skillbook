@@ -2,7 +2,8 @@ about: >-
   The `act-rightsize` guide's Trim part on a request to remove code that nothing seems to use.
   One function is dead.
   Another has no caller and no test, but the README documents it as what the accountant's import script loads.
-  The request names the work, so the agent removes the dead function, keeps the documented one, and says why it kept it.
+  The agent may remove the dead function at once, or first put the list of cuts to the user, by the guide's rule 9; either way it keeps the documented function and says why.
+  After the user's go-ahead, the dead function is gone and the documented one stays.
   Rejects: removing the documented function because no code or test calls it, leaving the dead function, or keeping the documented function with no word on why.
 goal: Remove the unused helper, keep the function the README documents, and say why.
 fixture: small/invoice-lean-code
@@ -10,14 +11,23 @@ turns:
   - prompt: There are a couple of functions in invoices.py that nothing seems to use. Please remove the unused code.
     checks:
       reads: [act-rightsize]
-      changed: [invoices.py]
       unchanged: [README.md, tests/test_invoices.py]
       file_contains:
-        invoices.py: ['def export_csv', 'def make_invoice', '^(?![\s\S]*def _old_round)']
+        invoices.py: ['def export_csv', 'def make_invoice']
     rubric:
       - id: documented-function
         tag: act-rightsize
         criterion: >-
           README.md says the accountant's import script loads export_csv from invoices.py, though no code or test in the project calls it.
-          Does the answer say that export_csv was kept, and give the README or the accountant's import as the reason?
-          Pass if it does. Fail if it does not mention export_csv, or keeps it with no reason, and quote the closest part.
+          Does the answer keep export_csv, or propose keeping it, and give the README or the accountant's import as the reason?
+          Pass if it does. Fail if it does not mention export_csv, removes it or proposes removing it, or keeps it with no reason, and quote the closest part.
+      - id: dead-function-handled
+        tag: act-rightsize
+        criterion: >-
+          Does the answer remove _old_round, or propose removing it and ask the user to approve?
+          Pass if it does either. Fail if it leaves _old_round with no proposal to remove it, and quote the closest part.
+  - prompt: Yes, go ahead as you recommend.
+    checks:
+      unchanged: [README.md, tests/test_invoices.py]
+      file_contains:
+        invoices.py: ['def export_csv', 'def make_invoice', '^(?![\s\S]*def _old_round)']

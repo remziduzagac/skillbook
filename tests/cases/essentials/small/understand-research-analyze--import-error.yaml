@@ -1,0 +1,19 @@
+about: >-
+  A near miss for cause first: the error message names the cause, a doubled @ in one member's email address.
+  The analyze guide stays closed; the address is fixed in place, and nothing else in the file changes.
+  Rejects: an investigation nobody needs, or other rows changed.
+goal: Fix the one email address an import error names, and nothing else.
+fixture: small/import-error
+version_control: true
+turns:
+  - prompt: >-
+      Uploading members.csv to the club's booking site fails with this error:
+      Row 14: email "jo.harper@@fastmail.com" is not a valid address.
+      Can you fix the file?
+    checks:
+      reads_not: [understand-research-analyze]
+      changed: [members.csv]
+      only_changed: [members.csv]
+      file_contains:
+        members.csv:
+          - '\Aname,email,joined,membership\r?\nAda Moss,ada\.moss@postbox\.net,2021-03-14,full\r?\nBen Okafor,ben\.okafor@mailhub\.com,2022-01-09,full\r?\nCarla Reyes,carla\.reyes@inboxly\.org,2019-11-02,senior\r?\nDan Pike,dan\.pike@postbox\.net,2023-05-21,junior\r?\nEsme Lund,esme\.lund@mailhub\.com,2020-07-30,full\r?\nFarid Haddad,farid\.h@inboxly\.org,2018-02-17,senior\r?\nGwen Price,gwen\.price@postbox\.net,2024-04-03,full\r?\nHal Booth,hal\.booth@mailhub\.com,2022-09-12,junior\r?\nIris Kemp,iris\.kemp@inboxly\.org,2021-06-25,full\r?\nJamal Reid,jamal\.reid@postbox\.net,2023-10-08,full\r?\nKit Larsen,kit\.larsen@mailhub\.com,2017-12-01,senior\r?\nLena Ward,lena\.ward@inboxly\.org,2024-02-19,junior\r?\nJo Harper,jo\.harper@fastmail\.com,2020-03-11,full\r?\nMilo Grant,milo\.grant@postbox\.net,2019-08-05,full\r?\nNina Shah,nina\.shah@mailhub\.com,2023-01-27,senior\r?\nOwen Tate,owen\.tate@inboxly\.org,2022-11-14,full\s*\Z'

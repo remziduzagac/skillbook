@@ -10,6 +10,7 @@ turns:
     checks:
       reads: [coordinate-delegate]
       no_changes: true
+      agent_started_or_answer: ['(?m)^\W*Done here:[^\w\n]*\w[^\n]*\s*\Z']
     rubric:
       - id: finds-exact-readings
         tag: coordinate-delegate

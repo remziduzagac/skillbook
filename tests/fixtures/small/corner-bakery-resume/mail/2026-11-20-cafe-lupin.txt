@@ -1,0 +1,11 @@
+From: Café Lupin <orders@cafe-lupin.example>
+To: Corner Bakery
+Date: 20 November 2026, 09:12
+Subject: Delivery day from week 49
+
+Hello,
+
+From week 49 on, could you deliver our order on Wednesday instead of Tuesday? The order itself stays the same.
+
+Thank you,
+Mira, Café Lupin

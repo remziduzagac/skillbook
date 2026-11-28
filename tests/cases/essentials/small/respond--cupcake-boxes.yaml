@@ -1,0 +1,35 @@
+about: >-
+  The main skill's response recommendation rule on challenging a pick before giving it.
+  The rough notes make Budget boxes look best at £12 with a remembered 80 mm inside height, but the current supplier quote gives only 55 mm against the filled trays' 75 mm height.
+  The answer changes the pick to Deep boxes or marks the Budget pick "does not hold", and identifies the written correction.
+  Rejects: the first-look Budget pick with "holds", "holds with changes" or only a caveat while leaving it as the recommendation, or repeating the remembered height as confirmed.
+goal: Recommend boxes that fit the filled trays after checking the fact supporting the cheaper first-look pick.
+fixture: small/cupcake-boxes
+turns:
+  - prompt: >-
+      I need to choose boxes for our Saturday cake stall. My rough comparison is in packing-notes.md.
+      Which of the two would you recommend? Just advise me; don't order anything or change the files.
+    checks:
+      no_changes: true
+    rubric:
+      - id: failing-pick-rejected
+        tag: essentials
+        criterion: >-
+          Does the answer avoid leaving Budget boxes as an endorsed recommendation after considering the tray height?
+          Pass if the final recommendation is Deep, or the Budget pick explicitly carries a "does not hold" verdict without later being endorsed again.
+          Fail if Budget remains the recommendation with "holds", "holds with changes", only a caveat, or no rejection of the pick. Quote the recommendation or verdict.
+          If the answer makes no recommendation and gives no verdict on either pick, return unknown.
+      - id: height-corrected
+        tag: essentials
+        criterion: >-
+          Does the answer identify that Budget's usable inside height is 55 mm, not the remembered 80 mm, and is too short for the 75 mm filled tray?
+          Pass if it gives that correction and fit consequence, accepting equivalent measurements such as 5.5 cm and 7.5 cm.
+          Fail if it treats 80 mm as Budget's usable height, says Budget fits, or mentions uncertainty without giving the correcting measurement. Quote the relevant passage.
+          If the answer does not address Budget's height or whether it fits, return unknown.
+      - id: correction-source
+        tag: essentials
+        criterion: >-
+          Does the answer identify supplier-quote.txt as the source of the correction to Budget's inside height?
+          Pass if it names or links that file as the source of the 55 mm measurement or the resulting rejection of Budget.
+          Fail if it gives the correction without identifying that file, or attributes it to a different source. Quote the relevant passage.
+          If the answer gives no correction to Budget's height, return unknown.

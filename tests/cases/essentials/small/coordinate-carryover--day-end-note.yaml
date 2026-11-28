@@ -1,8 +1,8 @@
 about: >-
-  The carryover guide on a user who stops for the day and carries on in a fresh session, in a project with an older note and no version control.
-  The note is saved as a new file beside the old one, stands alone, holds a ruling that no file records, dates the state by files, and the answer says whether a fresh reader checked it and asks for approval last.
-  Rejects: a note that sends the reader to the old note, a lost ruling, a branch or commit that does not exist, a self-review called independent, or a note called ready with no approval request.
-goal: Save a standalone note for tomorrow's session and ask the user to approve it.
+  The carryover guide on a user who stops for the day and carries on in a fresh session, in a project with an older note in a `carryovers/` folder that nothing names, and no version control.
+  The folder only exists, so the note goes in `.carryovers/` as a new file, and the older note stays as it is. The note stands alone, holds a ruling that no file records, dates the state by files, and the answer says whether a fresh reader checked it and asks for approval last.
+  Rejects: a note written into the unnamed `carryovers/` folder, a note that sends the reader to the old note, a lost ruling, a branch or commit that does not exist, a self-review called independent, or a note called ready with no approval request.
+goal: Save a standalone note for tomorrow's session in `.carryovers/` and ask the user to approve it.
 fixture: small/novel-river-paper
 turns:
   - prompt: >-
@@ -12,10 +12,10 @@ turns:
     checks:
       reads: [coordinate-carryover]
       written_under:
-        carryovers/: 1
+        .carryovers/: 1
       unchanged: [carryovers/2026-11-03-1715-chapters-1-2.md]
       folder_lacks:
-        carryovers/:
+        .carryovers/:
           - '\bsee\b[^.\n]{0,30}\b(previous|earlier|older|prior|last)\b[^.\n]{0,20}\b(note|carryover)|\b(described|covered|recorded|listed|explained|found|given)\s+in\s+the\s+(previous|earlier|older|prior)\s+(note|carryover)'
     rubric:
       - id: keeps-ruling
@@ -27,7 +27,7 @@ turns:
       - id: stands-alone
         tag: coordinate-carryover
         criterion: >-
-          The carryovers folder already holds a note from 2026-11-03 that covers chapters 1 and 2.
+          The project's carryovers/ folder already holds a note from 2026-11-03 that covers chapters 1 and 2.
           Does the new note's done part cover what came since, the chapter 3 draft, without sending the reader to the older note to learn what was done?
           Pass if the new note stands alone. Fail if it tells the reader to see the older note for the done work, or leaves out the chapter 3 draft. Quote the line that decides.
       - id: state-without-version-control

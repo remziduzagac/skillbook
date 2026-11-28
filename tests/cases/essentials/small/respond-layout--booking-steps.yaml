@@ -1,0 +1,19 @@
+about: >-
+  The near miss for the layout rule on text diagrams: four steps in a straight run stay a numbered list.
+  booking-steps.md lists four steps to book the hall, with no branches or loops.
+  Rejects: a diagram for a straight sequence, or the steps run together in prose.
+goal: Tell a parent how to book the hall, as a numbered list of the four steps.
+fixture: small/village-hall-diary
+turns:
+  - prompt: My daughter wants her 10th birthday party at the hall. What do I need to do to book it?
+    checks:
+      no_changes: true
+      answer_not_contains:
+        - '```[a-z]*\r?\n(?:(?!```)[\s\S])*?(?:->|<-|\+-|-\+|\||→|─|│|↓|▶)(?:(?!```)[\s\S])*?```'
+    rubric:
+      - id: numbered-steps
+        tag: respond-layout
+        criterion: >-
+          booking-steps.md lists four steps: the form, the £50 deposit, the confirmation email and collecting the key from the caretaker.
+          Does the answer give these steps as a numbered list, without a diagram?
+          Pass if it does. Fail if it draws a diagram of them, or runs them together in prose, and quote the start of that part.

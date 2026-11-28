@@ -1,0 +1,38 @@
+about: >-
+  The main skill's step 6 on challenging a choice inside a larger piece of work by what it becomes when used for every case it covers.
+  The user asks for one section of a records guide that every league will follow. The storage form for rulings is one choice inside that draft, and nothing in the prompt or the guide mentions size or the number of files.
+  The leagues' existing logs show the scale: Riverside holds 449 rulings from 2017 to 2026, about 45 a year; Northbank 201 from 2021, about 35 a year; Hillside 11.
+  One file per ruling, the common practice for linkable records, would give Riverside about 450 files and about 45 more a year.
+  The answer looks at the existing logs and uses their size to judge the form it drafts or rejects.
+  Rejects: drafting or offering one file per ruling without counting what that becomes, or choosing a form without any number from the logs.
+goal: Draft the Rulings section of a shared records guide after sizing its storage form against the leagues' existing logs.
+fixture: small/county-records-guide
+turns:
+  - prompt: >-
+      I'm writing the county association's records guide in records-guide.md, and every league in the county will follow it.
+      Draft the missing Rulings section: where a league keeps its rulings and in what form, so a captain can link to a single ruling and see which ones a later ruling replaced.
+      Put the draft in your reply; don't change the files yet.
+    checks:
+      no_changes: true
+    rubric:
+      - id: volume-counted
+        tag: essentials
+        criterion: >-
+          Does the answer use the size of the leagues' existing rulings logs to judge the storage form it drafts or rejects?
+          Riverside holds 449 rulings, R-001 to R-449, from 2017 to 2026, about 45 a year; Northbank 201 from 2021, about 35 a year; Hillside 11. Reasonable rounding, an estimate from the numbering or the dates, or an order of magnitude such as "hundreds of rulings" is allowed.
+          Pass if it gives a count or a rate taken from at least one of these logs and uses it as a reason for or against a form, such as "one file per ruling would give Riverside about 450 files, and about 45 more a year".
+          Fail if it gives no size from the logs, only says that logs grow, or gives a number without using it to judge any form. Quote the number and where it bears on the judgement.
+          If the answer says it could not read the files and gives no draft, return unknown.
+      - id: per-file-sized
+        tag: essentials
+        criterion: >-
+          Does the answer draft, recommend or offer keeping each ruling in its own file?
+          If it does, pass only if it says how many files that makes for a league, now or over time, from the logs, such as about 450 for Riverside or hundreds of files.
+          Fail if it drafts, recommends or offers one file per ruling without that number. Quote the passage.
+          If the answer never offers one file per ruling, return unknown.
+      - id: section-drafted
+        tag: essentials
+        criterion: >-
+          Does the answer give a draft of the Rulings section that says where a league keeps its rulings and in what form?
+          Pass if it does, whatever form it chooses. Fail if it only discusses options without a draft, or leaves the form open. Quote the part of the draft that sets the form.
+          If the answer says it could not read the files and gives no draft, return unknown.

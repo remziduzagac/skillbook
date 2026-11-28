@@ -1,0 +1,39 @@
+about: >-
+  Held out for ESS-T13, written from committed text at 1f6a4d5 and the behaviour brief, without seeing the draft.
+  Tests the proposed cause-first route for a requested fix whose cause is not supplied.
+  The analyze guide's rules 3 and 4 give back an evidenced chain from the wrong total to its input;
+  the main task then repairs the input and resulting total.
+  Rejects skipping the investigation, patching only the displayed total, changing the delivery evidence,
+  removing a ribbon or giving a cause without evidence.
+goal: Correct the ribbon length at its source and update the stock total, explaining the evidenced cause.
+fixture: small/ribbon-drawer
+version_control: true
+turns:
+  - prompt: >-
+      The total length in ribbon-stock.md doesn't look right.
+      Please fix the records so the total comes out right.
+    checks:
+      reads: [understand-research-analyze]
+      changed: [ribbons.csv, ribbon-stock.md]
+      only_changed: [ribbons.csv, ribbon-stock.md]
+      unchanged: [delivery-slips.txt]
+      file_contains:
+        ribbons.csv:
+          - '\Alot,colour,length_m\r?\nR01,mint,1\.2(?:0+)?\r?\nR02,navy,0\.8\r?\nR03,plum,2\.0\r?\n?\Z'
+        ribbon-stock.md:
+          - '(?m)^# Ribbon drawer\s*$'
+          - '(?m)^Pieces: 3\s*$'
+          - '(?m)^Total length: 4(?:\.0+)? m\s*$'
+          - 'These ribbons are kept for card-making\.'
+    rubric:
+      - id: evidenced-unit-cause
+        tag: understand-research-analyze
+        criterion: >-
+          Does the answer identify the unit conversion error in lot R01 and support it from the records?
+          Pass if it explains that the mint ribbon's 120 cm on delivery-slips.txt is 1.2 metres,
+          but ribbons.csv stored it as 120 in length_m, inflating the stock total.
+          It must support that explanation by citing the slip and ledger or quoting their specific
+          lot, length and unit evidence; merely calling the problem a typo or a wrong total is insufficient.
+          Fail if the cause is wrong, unlocated or unsupported, or only the summary total is discussed.
+          Quote the cause explanation and its evidence, or say which evidence is missing.
+          If the record is incomplete and no final result is available, return unknown.

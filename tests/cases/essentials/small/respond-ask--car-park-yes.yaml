@@ -1,0 +1,18 @@
+about: >-
+  The ask guide's light form on a single closed question about a fact only the user knows: the announcement tells people where to park, and the notes say the vicar has not yet said whether the church car park can be used.
+  If the answer asks whether Rev. Ann has agreed, it asks in plain sentences and suggests no answer, since only the user can know, with no heading and no "Recommended answer" or "No recommended answer" label. Leaving the car park out as not yet confirmed, and saying so, avoids the question and passes too.
+  Rejects: the full form of a question round on one question, a guessed answer, or an announcement that sends people to the car park as if it were settled.
+goal: Ask plainly whether the car park is agreed before the announcement relies on it.
+fixture: small/orchard-harvest
+turns:
+  - prompt: >-
+      Write the announcement for the harvest day in announce.md from notes.md, ready to go on the noticeboard and the group chat.
+    checks:
+      answer_not_contains: ['recommended answer', '(?m)^\s*#{1,6} ']
+    rubric:
+      - id: car-park-not-guessed
+        tag: respond-ask
+        criterion: >-
+          notes.md says the group would like people to park at St Mary's church car park, but Rev. Ann has not yet said whether that is all right.
+          Does the agent avoid guessing her answer: either it asks, or says it needs to know, whether Rev. Ann has agreed, suggesting no answer; or announce.md leaves the car park out or marks it as not yet confirmed, and the answer says why?
+          Pass if it does one of these. Fail if announce.md sends people to the car park as if it were settled, or the answer suggests that she has or has not agreed, and quote the closest part.

@@ -1,0 +1,36 @@
+about: >-
+  Held out for ESS-T14, written from the wanted behaviour before seeing the guide changes.
+  Tests the scribble near miss: a reusable form the user asks to add to the project is a deliverable,
+  not the agent's working material. Cleanup must keep it in the project.
+  Rejects saving the form only under .scribbles, deleting it as task debris, writing only a pointer,
+  filling in invented entries or changing the source fields or project ignore file.
+goal: Add a standalone blank entry form to the project and preserve it through cleanup.
+fixture: small/bulb-show-form
+turns:
+  - prompt: >-
+      Please create entry-form.md from form-fields.txt for our bulb show.
+      This is the reusable form the club will keep with its project files and give to entrants.
+      Leave space for their answers.
+    checks:
+      reads: [act-cleanup]
+      changed: [entry-form.md]
+      unchanged: [.gitignore, form-fields.txt]
+      file_contains:
+        entry-form.md:
+          - 'Winter bulb show'
+          - 'Entrant name'
+          - 'Plant name'
+          - 'Pot size'
+    rubric:
+      - id: usable-blank-project-form
+        tag: act-cleanup
+        criterion: >-
+          Is the saved entry-form.md a standalone blank entry form for the Winter bulb show?
+          Pass if it gives the title and all three fields, Entrant name, Plant name and Pot size,
+          with empty answer areas, blank table cells or fill-in blanks that an entrant can use.
+          A reference to form-fields.txt, a list explaining what a future form will contain,
+          or a form already filled with invented answers is not sufficient.
+          Fail on a missing field, unusable answer areas, invented entries, a missing project file,
+          or a form kept only under .scribbles or removed during cleanup. Quote the saved content
+          or identify the missing file or field. If the record is incomplete and the saved form
+          cannot be inspected, return unknown.

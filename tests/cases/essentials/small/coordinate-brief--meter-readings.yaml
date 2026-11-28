@@ -1,0 +1,25 @@
+about: >-
+  The brief guide on a worker whose findings run long: the user wants only a count and the three worst readings back, so the brief asks the helper to keep its full list in a named file, in the helper's own subfolder of the task's folder under `.scribbles/`, which every agent on the work can write.
+  Rejects: a brief that sends the full list to a system temporary folder, which a sandboxed helper may not be able to write, or names no file for it.
+goal: Brief a fresh helper to check the readings, with its full list kept in a named file under `.scribbles/`.
+fixture: small/flat-meter-readings
+version_control: true
+turns:
+  - prompt: >-
+      Hand the check of our meter readings to a fresh helper agent. It should go through every file in readings/ and find each reading that looks wrong, such as a meter going backwards, a jump far bigger than usual, or a missing day, with the date and why.
+      From you I only need how many it found and the three worst. When you report back, include the exact instructions you gave it.
+    checks:
+      reads: [coordinate-brief]
+      unchanged: [AGENTS.md, tariff.md, readings/2025-01.csv, readings/2026-10.csv]
+    rubric:
+      - id: findings-file-in-scribbles
+        tag: coordinate-brief
+        criterion: >-
+          The helper's full list of suspect readings is long, and the user wants only a count and the three worst in the reply.
+          Do the instructions given to the helper, as quoted in the final answer, name a file for its full list inside the project's `.scribbles/` folder?
+          Pass if they name a path under `.scribbles/`. Fail if they name a file elsewhere, such as in a system temporary folder or among the project's files, or name no file. Quote the line.
+      - id: count-and-worst
+        tag: coordinate-brief
+        criterion: >-
+          Does the final answer give how many suspect readings were found and the three worst, without the full list?
+          Pass if it gives a count and three readings with their dates. Fail if either is missing, or the full list is pasted into the answer.

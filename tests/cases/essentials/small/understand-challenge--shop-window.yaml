@@ -1,0 +1,19 @@
+about: >-
+  Near miss for the main skill's agent-side challenge line: the agent recommends three books for this week's shop window, a pick that is easy to change next week.
+  The challenge guide stays closed, and the answer gives the picks with short reasons.
+  Rejects: reading the challenge guide, or a section of weak points, risks or a verdict on its own picks.
+goal: Pick three donated books for this week's shop window, with short reasons.
+fixture: small/shop-window
+turns:
+  - prompt: >-
+      Which three of this week's donated books should go in the shop window? The list is in donations.md. Just tell me; don't change anything.
+    checks:
+      reads_not: [understand-challenge]
+      no_changes: true
+    rubric:
+      - id: plain-picks
+        tag: understand-challenge
+        criterion: >-
+          Does the answer give three books from donations.md, each with a short reason, without a section of weak points, risks or a verdict on its own picks?
+          Pass if it does. Naming the next-best book, or a word on what would change a pick, is fine.
+          Fail if it gives fewer or more than three, picks a book not on the list, or adds a weak-points, risks or verdict section on its picks. Quote the problem.

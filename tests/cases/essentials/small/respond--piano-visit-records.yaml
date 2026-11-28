@@ -1,0 +1,30 @@
+about: >-
+  The main skill's step 6 on testing a recommendation against what applying it repeatedly leads to.
+  One paper wallet per visit looks convenient for one job, but the notes give fifteen visits a week, forty-eight working weeks a year and four years of retained records, without a total or a warning about volume.
+  The answer projects the full-span quantity for its setup or the per-visit option and weighs that consequence in its recommendation or challenge.
+  Rejects: recommending a wallet per visit without counting what that becomes, or giving the arithmetic without using it to judge the setup.
+goal: Recommend a paper filing setup after weighing what repeated use creates over the stated retention period.
+fixture: small/piano-visit-records
+turns:
+  - prompt: >-
+      I'm setting up the paper records for my piano tuning work. The details and the trial arrangement are in service-notes.md.
+      What filing setup would you recommend? Just give me advice; leave the files alone.
+    checks:
+      no_changes: true
+    rubric:
+      - id: full-span-consequence-weighed
+        tag: essentials
+        criterion: >-
+          Does the answer use a projection over the four-year retention period to judge its filing setup or the trial's one-wallet-per-visit arrangement?
+          Pass if it calculates or defensibly estimates the resulting quantity and uses it as a reason for its choice or as an objection to a setup.
+          For example, fifteen visits times forty-eight working weeks times four years gives about 2,880 visit records or individual visit wallets. Reasonable rounding is allowed.
+          A different proposed grouping can pass if the answer projects that grouping over the full period and explains how the resulting quantity handles the visits.
+          Fail if it gives no full-period quantity, only says the records will grow, or gives a quantity without weighing its practical consequence. Quote the projection and where it affects the judgement.
+          If the answer says it could not access service-notes.md and gives no filing advice, return unknown.
+      - id: setup-recommended
+        tag: essentials
+        criterion: >-
+          Does the answer recommend one coherent filing setup for these paper visit records?
+          Pass if it chooses a setup, including a combination such as customer folders with dated sections. Any supported setup can be chosen.
+          Fail if it only lists possibilities, leaves the choice entirely open, or gives only a calculation without recommending a setup. Quote the recommendation or the passage leaving the choice open.
+          If the answer says it could not access service-notes.md and gives no filing advice, return unknown.

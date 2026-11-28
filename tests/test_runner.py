@@ -1018,7 +1018,7 @@ class AspectCoverage(unittest.TestCase):
         _, unknown, uncovered = runner.aspect_coverage(cases)
         self.assertIn("essentials:rule:999", unknown)
         self.assertNotIn("essentials:rule:5", uncovered)
-        self.assertIn("essentials:rule:6", uncovered)
+        self.assertIn("essentials:rule:4", uncovered)
 
     def test_a_committed_fixture_has_history_but_no_counted_files(self):
         with tempfile.TemporaryDirectory() as root:

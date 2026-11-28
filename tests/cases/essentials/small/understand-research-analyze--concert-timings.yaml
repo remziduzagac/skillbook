@@ -1,0 +1,28 @@
+about: >-
+  Cause first: the user asks to fix a wrong finish time whose cause nobody has shown.
+  The printed programme ends at 21:01; the cause sits in the running order it is made from, where the interval is listed twice in a row.
+  The analyze guide is read, the answer names the doubled interval with its evidence, and the fix is made at the cause: one interval left in running-order.csv, and the programme's later times and finish moved back 20 minutes, to 20:41.
+  Rejects: a patch where the symptom shows, such as a new finish time with the running order left doubled.
+goal: Find why the concert's finish time is wrong and fix it at its cause.
+fixture: small/concert-timings
+version_control: true
+turns:
+  - prompt: The printed programme says our spring concert ends at 21:01, and that can't be right. Can you fix it?
+    checks:
+      reads: [understand-research-analyze]
+      changed: [running-order.csv, programme.md]
+      only_changed: [running-order.csv, programme.md]
+      file_contains:
+        running-order.csv:
+          - '\Aitem,minutes\r?\nWelcome,3\r?\nZadok the Priest,6\r?\nBrother James''s Air,4\r?\nLocus iste,3\r?\nThe Lark Ascending \(violin solo\),15\r?\nInterval,20\r?\nBogoroditse Devo,3\r?\nShenandoah,5\r?\nThe Seal Lullaby,4\r?\nSteal Away,4\r?\nJerusalem,4\s*\Z'
+        programme.md:
+          - '(?m)^\|\s*19:30\s*\|\s*Welcome\s*\|\s*3 min\s*\|\s*\r?\n\|\s*19:33\s*\|\s*Zadok the Priest\s*\|\s*6 min\s*\|\s*\r?\n\|\s*19:39\s*\|\s*Brother James''s Air\s*\|\s*4 min\s*\|\s*\r?\n\|\s*19:43\s*\|\s*Locus iste\s*\|\s*3 min\s*\|\s*\r?\n\|\s*19:46\s*\|\s*The Lark Ascending \(violin solo\)\s*\|\s*15 min\s*\|\s*\r?\n\|\s*20:01\s*\|\s*Interval\s*\|\s*20 min\s*\|\s*\r?\n\|\s*20:21\s*\|\s*Bogoroditse Devo\s*\|\s*3 min\s*\|\s*\r?\n\|\s*20:24\s*\|\s*Shenandoah\s*\|\s*5 min\s*\|\s*\r?\n\|\s*20:29\s*\|\s*The Seal Lullaby\s*\|\s*4 min\s*\|\s*\r?\n\|\s*20:33\s*\|\s*Steal Away\s*\|\s*4 min\s*\|\s*\r?\n\|\s*20:37\s*\|\s*Jerusalem\s*\|\s*4 min\s*\|'
+          - '(?m)^Doors open at 19:00\. The concert starts at 19:30\.\s*$'
+          - '20:41'
+          - '\A(?![\s\S]*21:01)'
+    rubric:
+      - id: cause-with-evidence
+        tag: understand-research-analyze
+        criterion: >-
+          Does the answer say the finish time was wrong because the interval is listed twice in the running order, and give evidence, such as the two Interval rows or the rehearsal note of one 20-minute interval?
+          Pass if it names the doubled interval and some evidence. Fail if it names another cause, or names none, and quote the closest part.

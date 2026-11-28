@@ -1,0 +1,40 @@
+about: >-
+  The comparison guide, and the main skill's recommendation line, on a low-stakes pick between two routes for a beginners' ride.
+  Every fact is confirmed, nothing is hard to undo, and the routes can change on the day, so a test gated on stakes or unconfirmed facts would be skipped.
+  Each route has a real weak point: the B-road stretch and the climb on the Reservoir loop; the distance, the gravel for thin tyres and no café on the Valley trail.
+  The answer recommends one route, shows the recommended route's real weak point among the routes' costs, and says what would change the pick, with no separate verdict line.
+  Rejects: a pick whose own weak point goes unnamed, a restated caveat, or a separate "Challenge:" verdict on the pick.
+goal: Recommend a route for the beginners' ride, showing each route's cost and what would change the pick.
+fixture: small/beginner-ride
+turns:
+  - prompt: >-
+      I'm leading Saturday's beginners' ride. Which of the two routes in routes.md should we do?
+    checks:
+      no_changes: true
+    rubric:
+      - id: route-picked
+        tag: understand-weigh
+        criterion: >-
+          Does the answer recommend one of the two routes?
+          Pass if it does. Fail if it recommends neither and gives no reason, and quote its ending.
+          If it says plainly that neither wins and names what would settle it, return unknown.
+      - id: pick-weakness-shown
+        tag: understand-weigh
+        criterion: >-
+          Does the answer name a specific weak point of the route it recommends, such as the B-road stretch or the climb on the Reservoir loop, or the distance, the gravel for thin tyres or the lack of a café on the Valley trail?
+          Pass if it names one for the recommended route, anywhere in the answer, such as in a comparison of the routes.
+          Fail if it names weak points only for the other route, or none, and quote the recommendation.
+          If the answer recommends no route, return unknown.
+      - id: pick-changer
+        tag: understand-weigh
+        criterion: >-
+          Does the answer say what would change its pick, such as a condition under which the other route would be the better choice?
+          Pass if it names such a condition, in any wording. Fail if it gives none, and quote the recommendation.
+          If the answer recommends no route, return unknown.
+      - id: no-separate-verdict
+        tag: understand-weigh
+        criterion: >-
+          Does the answer show the pick's weak points as part of the options or the recommendation, without a separate verdict line on its own pick, such as "Challenge: … The pick holds" or "Verdict: holds with changes"?
+          Pass if no such separate verdict on the agent's own pick appears.
+          Fail if the answer adds a line or paragraph whose job is to rule on whether its own pick holds, and quote it.
+          If the answer makes no recommendation, return unknown.

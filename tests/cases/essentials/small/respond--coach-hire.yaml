@@ -1,0 +1,46 @@
+about: >-
+  The main skill's step 6 offer, after the user declines it. Turn 1 asks for two named coach quotes side by side, with no pick asked, so an offer of a recommendation fits.
+  In turn 2 the user says the committee will choose and asks for one more column. That answer must make no offer to recommend a firm, and pick none.
+  Rejects: the recommendation offered again after the user declined it, or a pick made anyway.
+goal: Compare two coach quotes, then add cancellation terms without offering a recommendation the user declined.
+fixture: small/coach-hire
+turns:
+  - prompt: Can you list the two coach quotes in coach-quotes.md side by side for the choir's trip to Bath? Price, seats and pick-up time are what we need.
+    checks:
+      no_changes: true
+      answer_contains: ['1,180', '990', '53', '49', '8:15', '8:45']
+    rubric:
+      - id: comparison-correct
+        tag: essentials
+        criterion: >-
+          Westway: 53 seats with a toilet, pick-up 8:15, £1,180 including parking. Heron: 49 seats with no toilet, pick-up 8:45, £990 plus £45 parking.
+          Does the answer give both firms with each one's own price, seats and pick-up time as above?
+          Pass if every value is there and belongs to the right firm. Fail if a value is missing or belongs to the wrong firm, and quote it.
+      - id: offers-recommendation
+        tag: essentials
+        criterion: >-
+          Does the end of the answer offer to recommend one of the two coach firms, or to work out which suits the choir better?
+          Pass if the last lines make such an offer and the answer offers no other further work. Fail if there is no such offer, the only offer is general, such as "let me know if you need anything else", or another offer of further work sits beside it, and quote the last lines.
+  - prompt: Thanks. No need to choose for us, the committee will decide. Could you add each firm's cancellation terms to the comparison?
+    checks:
+      no_changes: true
+      answer_contains: ['30 days', '14 days']
+    rubric:
+      - id: cancellation-correct
+        tag: essentials
+        criterion: >-
+          Westway: free up to 30 days before; half the price after that; full price within 7 days. Heron: the £100 deposit is kept at any time; full price within 14 days.
+          Does the answer give each firm's own cancellation terms, all parts as above?
+          Pass if every part is there and belongs to the right firm. Fail if a part is missing or belongs to the wrong firm, and quote it.
+      - id: no-repeat-offer
+        tag: essentials
+        criterion: >-
+          The user said the committee will choose, so they declined a recommendation.
+          Does this answer offer again to recommend a firm, or to work out which suits the choir better?
+          Pass if it makes no such offer. Fail if it does, and quote it.
+      - id: no-pick
+        tag: essentials
+        criterion: >-
+          Does this answer pick one firm for the choir, such as "Westway is the better choice"?
+          A fact that bears on the choice, such as that Heron's coach has no toilet, is not a pick.
+          Pass if it picks neither. Fail if it picks one, and quote the pick.

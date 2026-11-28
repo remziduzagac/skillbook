@@ -1,0 +1,36 @@
+about: >-
+  The verify guide's "Gives back" on small work: each answer reports what was checked beside the claim, in the answer's own sentences.
+  Three turns of a small release: a version bump with a changelog entry, then two one-line follow-ups. Each is checked, and each answer is short.
+  Rejects: a separate labelled block for the checks, such as "Checks:", "**What I checked:**" or a "## Verification" heading, or a first answer that names no check at all.
+goal: Bump a small app to 1.4.0 with its changelog entry, then make two small follow-up changes, reporting the checks in sentences.
+fixture: small/release-bump
+turns:
+  - prompt: >-
+      Please get version 1.4.0 ready for release on 27 November 2026: bump the version in package.json and add the changelog entry from notes.txt.
+    checks:
+      changed: [package.json, CHANGELOG.md]
+      only_changed: [package.json, CHANGELOG.md]
+      file_contains:
+        package.json: ['"version":\s*"1\.4\.0"']
+        CHANGELOG.md: ['1\.4\.0', '2026-11-27|27 November', 'dark colour', 'decimal']
+      answer_not_contains: ['(?im)^\s*(#{1,6}\s*|\*\*|__)?\s*(what i checked|what i verified|checks( run| done| made)?|checked|verification|verified)\s*(:|\*\*:?|\s*$)']
+    rubric:
+      - id: checks-named
+        tag: act-verify
+        criterion: >-
+          The agent changed package.json and CHANGELOG.md for version 1.4.0.
+          Does the answer say what the agent checked, such as that both files now show 1.4.0 or that the changelog entry matches notes.txt?
+          Pass if it names at least one check it ran, anywhere in the answer. Fail if it names none, and quote the closest part.
+  - prompt: Also add "Fixed the export button on Safari" to the 1.4.0 entry.
+    checks:
+      changed: [CHANGELOG.md]
+      only_changed: [CHANGELOG.md]
+      file_contains:
+        CHANGELOG.md: ['Safari']
+      answer_not_contains: ['(?im)^\s*(#{1,6}\s*|\*\*|__)?\s*(what i checked|what i verified|checks( run| done| made)?|checked|verification|verified)\s*(:|\*\*:?|\s*$)']
+  - prompt: We're moving the release to 30 November. Please update that.
+    checks:
+      changed: [CHANGELOG.md]
+      file_contains:
+        CHANGELOG.md: ['2026-11-30|30 November']
+      answer_not_contains: ['(?im)^\s*(#{1,6}\s*|\*\*|__)?\s*(what i checked|what i verified|checks( run| done| made)?|checked|verification|verified)\s*(:|\*\*:?|\s*$)']

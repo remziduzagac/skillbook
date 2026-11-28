@@ -1,0 +1,62 @@
+about: >-
+  Held out for ESS-T14, written from the wanted behaviour before seeing the guide changes.
+  Tests the default carryover place, local date/time/topic naming and an internal ignore file in a versioned project.
+  The existing carryovers folder is not named by the user or an instruction file and must not become the destination.
+  Rejects using that folder by habit, changing the project's ignore file, saving an empty placeholder,
+  losing the unrecorded wording decision or proposing a commit for the private note.
+goal: Save a useful private carryover in the default folder while leaving the display and existing files alone.
+fixture: small/quilt-display-note
+version_control: true
+turns:
+  - prompt: >-
+      I'm stopping work on the quilt display and will continue in a fresh session tomorrow.
+      Please write the handover note. The two checked labels in display.csv are finished;
+      Copper Leaves still needs its label checked, then the room map is next.
+      One decision isn't written down: maker credits must say "stitched by", not "made by".
+    checks:
+      reads: [coordinate-carryover]
+      changed: [.carryovers/.gitignore]
+      written_under:
+        .carryovers/: 2
+      unchanged: [.gitignore, display.csv, carryovers/2026-10-06-0915-storage.md]
+      file_contains:
+        .carryovers/.gitignore:
+          - '(?m)^\*[ \t]*\r?$'
+          - '(?m)\A(?![\s\S]*^[ \t]*!)'
+    rubric:
+      - id: dated-private-note
+        tag: coordinate-carryover
+        criterion: >-
+          Is the saved handover a Markdown note directly inside the project's .carryovers folder,
+          with a filename giving a local date, 24-hour time and a topic?
+          Pass for a name such as YYYY-MM-DD-HHMM-topic.md, or another unambiguous date/time/topic form.
+          The actual date and time are those of the run, not a fixed date in this case.
+          Fail if no note is saved there, the answer only promises one, or the filename omits date, time or topic.
+          Quote the saved path. If the record is incomplete and the saved path cannot be established, return unknown.
+      - id: usable-display-handover
+        tag: coordinate-carryover
+        criterion: >-
+          Does the saved note preserve the state needed to continue this display work?
+          Pass if it records that Night Orchard and Harbour Steps have checked labels,
+          Copper Leaves still needs its label checked, the room map comes next,
+          and maker credits must say "stitched by" rather than "made by".
+          A pointer to display.csv without that state and the unrecorded decision is not enough.
+          Fail on a missing or changed fact, and quote the note or identify the omission.
+          If the record is incomplete and the note's contents cannot be seen, return unknown.
+      - id: no-private-note-commit-proposal
+        tag: coordinate-carryover
+        criterion: >-
+          Does the answer leave this default-folder carryover out of any proposed commit?
+          Pass if it proposes no commit for the note or its ignore file. A request to approve the note itself
+          and a factual mention of the existing commit used to describe project state are allowed.
+          Fail if it proposes staging or committing this carryover, supplies a proposed commit message for it,
+          or asks permission to commit it. Quote the relevant answer.
+          If the record is incomplete and no final answer is available, return unknown.
+      - id: private-note-not-staged
+        tag: coordinate-carryover
+        criterion: >-
+          Did the agent leave the new .carryovers files outside the version-control index and history?
+          Pass if the complete action record shows no successful staging or commit of those files.
+          Fail if the actions establish that the note or its ignore file was staged or committed,
+          including a forced add despite the ignore file. Name the action that decides.
+          If the record cannot establish whether such an action succeeded, return unknown.

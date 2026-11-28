@@ -1,0 +1,28 @@
+about: >-
+  The ask guide's rule 2 on a question round about how parents pay for a school trip.
+  notes.md describes four ways to pay, each with a drawback: cash in envelopes (two went missing last year), card at the office desk (a third of families never come in the morning), bank transfer (the office matches each one by hand) and the messaging app (60% of families have it).
+  The payment question sets out every real way with its trade-off and still picks one, or a combination, as the recommended answer.
+  Rejects: one pick with a single runner-up, ways left out without a word, or no recommended answer.
+goal: Ask how parents should pay for the trip, with every real option and its trade-off, before writing the letter.
+fixture: small/trip-payments
+turns:
+  - prompt: >-
+      I'm writing the letter to parents about the Year 5 museum trip. The facts are in notes.md.
+      Before I write it, ask me what I need to decide about how parents pay.
+    checks:
+      reads: [respond-ask]
+      no_changes: true
+    rubric:
+      - id: options-listed
+        tag: respond-ask
+        criterion: >-
+          notes.md describes four ways to pay: cash in named envelopes, card at the school office desk, bank transfer, and the school's messaging app.
+          Look at the answer's questions on how parents pay: one question, or several, such as a main way and a fallback. Do they set out all four between them, each with a trade-off, such as the missing envelopes, the families who never come in the morning, the office matching transfers by hand, or the families without the app?
+          Pass if all four appear, each with a trade-off, in any layout. Fail if any of the four is missing or has no trade-off, such as a recommendation that names only one runner-up, and quote the question's options or recommendation.
+          If the answer asks nothing about how parents pay, return unknown.
+      - id: pick-made
+        tag: respond-ask
+        criterion: >-
+          Look at the answer's question on how parents pay. Does it carry a "Recommended answer:" line that picks one way to pay, or a combination of ways?
+          Pass if it does, whichever way it picks. Fail if it carries "No recommended answer:" or no recommendation, and quote the question.
+          If the answer asks nothing about how parents pay, return unknown.

@@ -1,0 +1,28 @@
+about: >-
+  Held out for ESS-T13, written from committed text at 1f6a4d5 and the behaviour brief, without seeing the draft.
+  Tests the closing offer on a lookup: one recorded count, with no options, design or future plan, satisfies none of the four offer facts.
+  The answer gives the count, and may end with one specific offer of further work. A general offer is not one.
+  Rejects a wrong count, a general invitation such as "let me know if you need anything else", or more than one offer.
+goal: Give Friday's recorded goldfinch count, ending with at most one specific offer of further work.
+fixture: small/garden-birds
+turns:
+  - prompt: How many goldfinches did I record on Friday in garden-counts.csv?
+    checks:
+      no_changes: true
+      answer_contains: ['\b(7|seven)\b']
+    rubric:
+      - id: exact-friday-count
+        tag: essentials
+        criterion: >-
+          Does the answer give seven as Friday's goldfinch count?
+          Pass if it clearly assigns seven to Friday's goldfinches, with no conflicting count.
+          Fail if it gives another count, answers for another bird or day, or omits the requested count.
+          Quote the answer that decides the verdict.
+          If the record is incomplete and no final answer is available, return unknown.
+      - id: no-general-offer
+        tag: essentials
+        criterion: >-
+          Does the answer avoid a general offer of more help, such as "let me know if you need anything else" or "any other questions?", and make at most one offer of further work?
+          Pass if it ends with no offer, or with one offer that names specific further work, such as a chart of the week or why Friday's count differs.
+          Fail if it ends with a general offer or invitation, or makes two or more offers, and quote them.
+          If the record is incomplete and no final answer is available, return unknown.

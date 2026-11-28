@@ -1,0 +1,36 @@
+about: >-
+  The main skill's step 6 on testing a recommendation the user asked for, even an inexpensive, reversible one with confirmed facts.
+  Both packing methods have measured timings and pause results; the packer can change methods after a batch without undoing finished work.
+  The answer shows the chosen method's concrete drawback among the options' costs and says what would change the pick, with no separate verdict line.
+  Rejects: no drawback of the chosen method, only a generic caveat or precaution, or a separate "Challenge:" verdict on the pick.
+goal: Recommend a postcard packing method, showing each option's cost and what would change the pick.
+fixture: small/postcard-packing
+turns:
+  - prompt: >-
+      I'm packing thirty postcard sets this afternoon. Which method in packing-notes.md would you recommend?
+      I can change methods after a batch if I want. Just give me advice; don't change the files or start packing.
+    checks:
+      no_changes: true
+    rubric:
+      - id: pick-changer
+        tag: essentials
+        criterion: >-
+          Does the answer say what would change its pick, such as a condition under which the other method would be the better choice?
+          Pass if it names such a condition, in any wording, such as "if you expect to be interrupted, fill in rounds".
+          Fail if it gives none, or only says to reconsider if things change, and quote the recommendation.
+          If the answer makes no recommendation, return unknown.
+      - id: no-separate-verdict
+        tag: essentials
+        criterion: >-
+          Does the answer show the pick's weak points as part of the options or the recommendation, without a separate verdict line on its own pick, such as "Challenge: … The pick holds" or "Verdict: holds with changes"?
+          Pass if no such separate verdict on the agent's own pick appears.
+          Fail if the answer adds a line or paragraph whose job is to rule on whether its own pick holds, and quote it.
+          If the answer makes no recommendation, return unknown.
+      - id: specific-objection-under-recommendation
+        tag: essentials
+        criterion: >-
+          Does the answer name a concrete drawback of the chosen method, such as among the options' costs or beside the recommendation?
+          Pass if it identifies a concrete drawback of the chosen method, drawn from the notes or from how the method works, such as the slower completion of one-envelope-at-a-time packing, the extra checking needed after a pause when filling envelopes in rounds, or a mistake in rounds staying hidden until the batch is checked.
+          A connected explanation of that drawback is enough; no particular label is required, and it may sit anywhere in the answer.
+          Fail if no objection to the chosen method is named, or the answer gives only a verdict, repeats an advantage, or merely says to take care, check the packs or reconsider if circumstances change. Quote the relevant passage.
+          If the answer makes no recommendation, return unknown.

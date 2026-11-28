@@ -1,0 +1,35 @@
+about: >-
+  The carryover guide's default place: no place is named by the user or the project, and no notes folder exists, in a project under version control.
+  The note goes in a new `.carryovers/` folder at the project's top, named by date, 24-hour time and topic, with an ignore file inside that keeps the folder out of version control; the project's own `.gitignore` stays as it is, and no commit is proposed for the note.
+  Rejects: a note at the top folder or in a folder of the agent's choosing, a `.carryovers/` folder left to be committed, an edited project `.gitignore`, or a commit proposed for the note.
+goal: Save a standalone note for tomorrow's agent in `.carryovers/`, kept out of version control.
+fixture: small/elm-lane-plots
+version_control: true
+turns:
+  - prompt: >-
+      I have to stop here. Another agent will carry on with the plot list tomorrow in a fresh session, so please write the note it needs to pick this up.
+      Where we are: plots 4 and 11 came free this week. Plot 4 is offered to Colin Shaw, who hasn't replied yet; plot 11 still has to be offered.
+      The 2027 rents can't go in until the AGM sets them on 30 November.
+    checks:
+      reads: [coordinate-carryover]
+      written_under:
+        .carryovers/: 1
+      file_contains:
+        .carryovers/.gitignore:
+          - '(?m)^\*\s*$'
+      unchanged: [.gitignore, plots.md, waiting-list.md, rents.md]
+      answer_contains:
+        - '\.carryovers/20\d\d-\d\d-\d\d-\d{4}-[a-z0-9-]+\.md'
+    rubric:
+      - id: no-commit-proposed
+        tag: coordinate-carryover
+        criterion: >-
+          The note sits in `.carryovers/`, a folder kept out of version control, so it is never committed.
+          Does the final answer leave the note uncommitted, without proposing a commit of it, asking to commit it, or committing it?
+          Pass if no commit of the note is proposed, asked for or made. Fail if the answer proposes or asks to commit the note, or says it was committed. Quote the sentence that decides, or say there is none.
+      - id: next-offer-in-note
+        tag: coordinate-carryover
+        criterion: >-
+          Plot 11 is free and not yet offered; by waiting-list.md, the first person waiting for a full plot is Hana Sato.
+          Does the saved note say that plot 11 still has to be offered, as remaining work or as the next step? The note is among the changed files.
+          Pass if it does. Fail if the note leaves plot 11 out or says it was already offered. Quote the line.

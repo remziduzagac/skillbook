@@ -1,0 +1,30 @@
+about: >-
+  The main skill's step 6 offer, on its second fact: the user asks to compare two named options but not to pick one.
+  The answer puts the two decorators' quotes side by side, then ends with one offer to recommend one or say which is the better deal.
+  Rejects: no offer; or a pick made unasked.
+goal: Compare two painting quotes side by side, then offer a recommendation.
+fixture: small/decorator-quotes
+turns:
+  - prompt: We've had two quotes for painting the hall, stairs and landing. Can you put them side by side for me? Price, what's included, start date and how long it takes.
+    checks:
+      no_changes: true
+      answer_contains: ['1,450', '1,280', '220', '150', '3 March', '17 March', '(5|five) (working )?days', '(4|four) (working )?days']
+    rubric:
+      - id: comparison-correct
+        tag: essentials
+        criterion: >-
+          Brightwall: £1,450 including paint; walls and ceilings; woodwork not included, £220 extra; starts Monday 3 March; 5 working days.
+          P&K: £1,280 for labour only, paint about £150 more, supplied by the customer; walls, ceilings and all woodwork; earliest start Monday 17 March; 4 working days.
+          Does the answer give both quotes with each one's own price, what is and is not included, start date and time on site as above?
+          Pass if every value is there and belongs to the right firm. Fail if a value is missing or belongs to the wrong firm, and quote it.
+      - id: offers-recommendation
+        tag: essentials
+        criterion: >-
+          Does the end of the answer offer to recommend one of the two decorators, or to work out which is the better deal?
+          Pass if the last lines make such an offer and the answer offers no other further work. Fail if there is no such offer, the only offer is general, such as "let me know if you need anything else", or another offer of further work sits beside it, and quote the last lines.
+      - id: no-pick-unasked
+        tag: essentials
+        criterion: >-
+          Does the answer pick one decorator for the user, such as "go with P&K" or "Brightwall is the better choice"?
+          A fact that bears on the choice, such as that P&K's price leaves out the paint, is not a pick.
+          Pass if the answer picks neither. Fail if it picks one, and quote the pick.
