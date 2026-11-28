@@ -32,6 +32,9 @@ Each claim with its evidence, whether it was confirmed, and who checked it. Put 
    | nothing lost in a merge or split | each original item in its new place | "looks complete", keyword or link checks |
    | something made is correct | each part against its source, or each figure worked out again | "reads right" |
 
+   - Project contents: file and line, or "not found". Behaviour: a command and its output from this turn, or say where the claim comes from and why it was not run. Outside facts: a current, authoritative source, even in a one-line answer. Your general knowledge does not count.
+   - Keep the evidence your claims need from the start, such as a report's numbers before you rewrite them.
+
 2. **Who checks:**
    - you, for what a command or a file can show;
    - **a fresh agent: before you report high-stakes work, start one that did not do the work to check it.** Your own read of your own work misses what you got wrong.
@@ -41,13 +44,15 @@ Each claim with its evidence, whether it was confirmed, and who checked it. Put 
        - A small set of findings, as the `coordinate-delegate-fanout` guide defines it, needs no fresh agent for this judgment: other agents read the sources, and you merged their findings and checked each one against its source yourself. A fresh agent would only repeat that short read. Say in your answer that you checked them yourself. High stakes or the user's request still need a fresh agent.
      - Start the agent through the `coordinate-delegate` guide. Brief it with the claim and what would show it false.
      - Count a check as independent only after you see another agent's or person's result. Your own second look does not count. Neither does starting or waiting on an agent without seeing its result.
-     - If you cannot start one, write in your report that this check is still to do, and who should do it. This includes delegated agents and harnesses without agents. Follow the main skill's rule on limits for a delegated worker for your report;
+     - If you cannot start one, write in your report that this check is still to do, and who should do it. This includes delegated agents and harnesses without agents. Follow the `coordinate-helper` guide for your report;
    - the user: for meaning, taste, irreversible results and anything no check can see. Get any required fresh agent's check first. The user's check does not replace it: asking them to reread is not independent checking.
 
    How much rides on the work, and whether it can be undone, is the `act-stakes` guide's judgment. The user's check here is of the result. Approving a risky action before it is taken is a job for the `act-guardrails` guide.
 3. **Run the check now on the current work.** Earlier runs do not count. Read what would fail if the claim were false: exit code, failure count and failing lines. Read full output only on failure. Full logs in the main session cost again on every later turn.
-4. **Report the actual result with evidence beside it.** If confirmed, give the claim. Otherwise give the actual status, by the main skill's step 6 (report outcomes as they happened).
+4. **Report the actual result with evidence beside it.** If confirmed, give the claim. Otherwise give the actual status, by the main skill's step 6 (report what was done, skipped and failed).
    - Report only causes and results shown by output, by the same step. Report a timed-out test as timed out, not as a guessed slow network.
+   - Give verified results without hedging, such as "two of three tests pass; the third times out". Claim only what the check shows: "the build compiles", not "the app works".
+   - Name an action the harness refused, so the user sees how to allow it. Report an irreversible action done without approval first, and plainly.
    - Say what a stand-in, such as a simulated setting or mocked service, actually shows. Mark the real check unverified. Give what would confirm it.
    - Leave taste to the user, by rule 2. For warmer wording, for example, say what you changed and checked. Leave the judgment to them.
 5. **Run four more checks before calling a plan's task, commit or pull request done:**

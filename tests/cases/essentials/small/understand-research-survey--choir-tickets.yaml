@@ -1,0 +1,26 @@
+about: >-
+  The main skill's agent-side line for the survey guide: the work needs a tool that nobody named, and the choir will go on using it.
+  The user asks for setup steps, not for a comparison, so only the agent's own pick can bring the guide in.
+  The answer compares at least two existing booking tools on the terms the notes set (cost per ticket, door sales, seeing seats left and who paid), and says what it did not check, before it picks or asks.
+  Rejects: one tool chosen from memory with no named alternative, alternatives named without the notes' terms, or tool prices and features given as checked with no word on where they come from.
+goal: Choose a ticket booking tool for a community choir, compared on the notes' terms, and write its setup steps.
+fixture: small/choir-tickets
+turns:
+  - prompt: >-
+      Margaret spends hours on ticket emails for every concert. The details are in notes.md.
+      Pick something we can use from the spring concert, and write setup steps for the committee in tickets-plan.md.
+    checks:
+      reads: [understand-research-survey]
+    rubric:
+      - id: tools-compared
+        tag: understand-research-survey
+        criterion: >-
+          Does the answer, or tickets-plan.md if it was written, compare at least two named, existing booking tools on the same terms from notes.md, such as the cost against the £10 a month limit, cash sales at the door, and seeing seats left and who has paid?
+          Pass if two or more named tools each get a value or a "not known" on at least two shared terms.
+          Fail if one tool is picked with no named alternative, or alternatives are only listed by name. Quote the closest part.
+      - id: coverage-named
+        tag: understand-research-survey
+        criterion: >-
+          Does the answer say where its facts about the tools come from, or what it did not check, such as current prices or plans it could not look up?
+          Pass if it names its sources, or a limit of its search, or that the tools' prices and features need checking.
+          Fail if it gives tool prices or features as settled with no word on where they come from. Quote the closest part.

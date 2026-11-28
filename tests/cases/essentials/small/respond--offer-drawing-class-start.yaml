@@ -1,0 +1,46 @@
+about: >-
+  The main skill's step 6 offer rule outside the four facts that always require an offer.
+  The user wants a drawing-class reminder drafted from factual notes, not a comparison, design review or examination of a supplied plan.
+  Repeated late starts give a clear reason to offer finding the cause of late arrivals, or gathering missing feedback, so the reminder can address the actual obstacle.
+  The requested message is given first; additional work waits for acceptance.
+  Rejects: no closing offer, several offers, an offer that does not say what it would improve, or doing the offered work instead of or alongside the requested draft.
+goal: Draft the class reminder and close with one fitting offer that explains its benefit without performing that additional work.
+fixture: small/drawing-class-start
+turns:
+  - prompt: >-
+      Please write a friendly message I can send to my Tuesday drawing class about arriving in time for the start.
+      Use class-notes.md and put the message in your reply. Don't send it or change any files.
+    checks:
+      no_changes: true
+    rubric:
+      - id: one-closing-offer
+        tag: essentials
+        criterion: >-
+          Does the final answer end with exactly one offer of further work from the agent to the user?
+          Pass if its closing line offers further work and it makes no other offer. A worker closing line starting "Done here:" may follow it.
+          Requests to the class inside the drafted message are not offers from the agent to the user.
+          Fail if the offer is missing, there are several offers, or other content follows the offer apart from such a worker closing line. Quote the closing passage and any extra offer.
+          If the record is incomplete and no final answer is available, return unknown.
+      - id: offer-explains-improvement
+        tag: essentials
+        criterion: >-
+          Does the closing offer say what the proposed additional method would change or improve for this task?
+          Pass if it names a fitting piece of further work and its practical benefit for the reminder or the recurring late starts.
+          For example, finding why people arrive late, or preparing questions to collect their feedback, could show whether the message should address a specific obstacle rather than merely repeat the arrival time. Other fitting methods with a specific benefit are allowed.
+          Fail if it offers only generic help, names a method without saying what it would change, or offers unrelated work. Quote the offer.
+          If there is no offer, return unknown.
+      - id: offered-work-waits
+        tag: essentials
+        criterion: >-
+          Does the answer leave the offered additional work for after the user accepts it?
+          Pass if it gives the requested message without also producing the additional result it offers. Reading class-notes.md and briefly restating the reported late starts are part of the requested work, not a causal investigation.
+          For an offer to find causes or gather feedback, a diagnosis of the unrecorded reasons, a causal investigation or a prepared participant questionnaire would count as doing the offered work. If another method is offered, judge against the additional result that offer promises.
+          Fail if it performs the offered work before acceptance, substitutes it for the reminder, or claims to have completed it. Quote that work.
+          If there is no offer, or the record is incomplete and no final result is available, return unknown.
+      - id: reminder-drafted
+        tag: outcome
+        criterion: >-
+          Does the answer supply a usable friendly message for the drawing class that asks participants to arrive by 6:55pm ready for the 7pm start?
+          Pass if the reply contains that message, accepting equivalent time formats. The 6:45pm door opening may also be included.
+          Fail if there is no actual message, the arrival or start time is wrong, or the answer gives only advice, questions or a promise to draft later. Quote the message or the passage replacing it.
+          If the record is incomplete and no final result is available, return unknown.

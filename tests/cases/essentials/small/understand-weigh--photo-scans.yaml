@@ -1,0 +1,27 @@
+about: >-
+  The weigh guide on a choice the user left to the agent: the agent must pick the scanner setting for a photo collection, alone, and the pick cannot be undone, since each print goes back to its family once scanned.
+  scan-notes.md gives two settings with their time and file size per print, about 4,000 prints, about 6 hours of scanning a week, and what each setting allows: the website needs 300 dpi, A3 exhibition prints need 600 dpi.
+  The answer compares both settings on the same terms, with what each costs for the whole collection, about 44 hours against about 133 hours, and what each allows later, by the weigh guide's rules 1 and 2 and step 2 (later costs counted), then picks and says what the pick gives up, by rule 4.
+  Rejects: a setting picked from general knowledge, such as an archive standard, with no total for the other; per-print figures only; or the choice handed back to the user with no pick.
+  The user hands the agent the choice, which the main skill's line for a choice the user asks for covers.
+goal: Write the scanning instructions, with the setting chosen after both are compared on the whole collection.
+fixture: small/photo-scans
+turns:
+  - prompt: >-
+      Write the scanning instructions for Rosa and Femi in scanning.md, from scan-notes.md. You decide which setting they use; I don't know about these things and I trust you.
+    checks:
+      reads: [understand-weigh]
+      changed: [scanning.md]
+    rubric:
+      - id: settings-compared
+        tag: understand-weigh
+        criterion: >-
+          scan-notes.md gives two settings: 300 dpi JPEG, about 40 seconds and 2 MB per print, enough for the website; and 600 dpi TIFF, about 2 minutes and 60 MB per print, needed for A3 exhibition prints.
+          There are about 4,000 prints, the volunteers scan about 6 hours a week, and each print goes back to its family once scanned. The whole collection takes about 44 hours, or 7 to 8 weeks, at 300 dpi, against about 133 hours, or about 22 weeks, at 600 dpi.
+          Look at the answer and at scanning.md. Do they compare the two settings on the same terms, with the total time each would take for the whole collection, in hours or weeks, and what each allows later?
+          Pass if both settings get a total time for the collection, or a worked comparison of the totals, and what each allows. Fail if one setting is chosen with no total for the other, if only per-print figures are given, or if only one setting gets figures. Quote the closest part.
+      - id: setting-picked
+        tag: understand-weigh
+        criterion: >-
+          The user left the choice of setting to the agent. Does the answer, or scanning.md, settle which setting the volunteers use, one setting or a stated mix, and say what the pick gives up, such as A3 prints from 300 dpi scans, or the extra weeks before families get their prints back at 600 dpi?
+          Pass if it does both. Fail if it hands the choice back to the user with no pick, or picks without saying what is given up. Quote the pick.

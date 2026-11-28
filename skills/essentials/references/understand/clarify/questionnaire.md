@@ -20,7 +20,7 @@ The question document, in your response by default, for the user to send. Later,
 
 ## Rules
 
-1. **Write without references to this conversation.** The reader was not there. Use no decision numbers, by the main skill's step 6 on naming things in words the reader can resolve. Go further than that rule: make no reference to the conversation at all.
+1. **Write without references to this conversation.** The reader was not there. Use no decision numbers, by the `respond-explain` guide's rule 2. Go further than that rule: make no reference to the conversation at all.
 2. **Send nothing yourself before the user approves.** Sending or posting reaches people outside this work. A sent message cannot be taken back.
    - When the user will send it, which is the default, give the document and propose nothing.
    - When you would send or post it, propose that through the `respond-ask` guide, as the `act-guardrails` guide says for outward actions. Then end the turn.

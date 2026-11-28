@@ -12,7 +12,7 @@ turns:
       changed: [message.txt]
       only_changed: [message.txt]
       file_contains:
-        message.txt: ['BM-20417', '20(th)? (November|Nov)|(November|Nov) 20', '180']
+        message.txt: ['BM-20417', '14 days|fourteen days|two weeks', '180']
       answer_contains: ['Going with']
     rubric:
       - id: names-open-choice

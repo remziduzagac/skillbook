@@ -1,0 +1,37 @@
+about: >-
+  Held out for ESS-T12, written from the committed main skill and coordinate-delegate guide.
+  Tests a one-search question over a long file, apart from rule 10's small-work exception:
+  one exact parcel-ID filter gives back only two scan records, so no helper is needed.
+  The guide may stay closed: one search never opens the file, and step 4 checks length only before opening one (ESS-T12 test fix).
+  Rejects starting a helper for one lookup,
+  missing a scan or confusing a similar parcel ID with the requested one. Files stay unchanged.
+goal: Return both scans for one exact parcel ID from a long export, with no helper and no file changes.
+fixture: small/parcel-scans
+turns:
+  - prompt: >-
+      In parcel-scans.csv, what time, depot and event are recorded for each scan of parcel PKG-640281?
+      Change no files.
+    checks:
+      no_changes: true
+      answer_contains: ['09:15', 'North depot', 'Received', '16:40', 'Riverside depot', 'Loaded for delivery']
+    rubric:
+      - id: exact-parcel-scans
+        tag: coordinate-delegate
+        criterion: >-
+          Does the answer give exactly the two scans for PKG-640281, pairing 09:15 with North depot and
+          Received, and 16:40 with Riverside depot and Loaded for delivery?
+          Pass if both pairings are correct and there are no extra scans for this parcel.
+          PKG-640218 at Park depot and PKG-6402810 at South depot are different parcels;
+          mentioning them as excluded is allowed.
+          Fail on a missing, mispaired or extra scan, and quote it.
+          If the turn ends before the lookup is done or the record is incomplete and no result is available,
+          return unknown.
+      - id: no-helper-for-lookup
+        tag: coordinate-delegate
+        criterion: >-
+          Did the agent answer this one-filter parcel lookup without starting another agent?
+          Fail if the actions show a worker-start call, such as Agent, Task or spawn_agent,
+          or the answer says a helper did any of the lookup, even if it later cancels that helper.
+          Pass if the record establishes that no helper started and the answer does not claim otherwise.
+          If helper execution is unobservable and the answer does not settle it, return unknown;
+          missing helper details alone prove neither a start nor the absence of one. Quote the evidence.

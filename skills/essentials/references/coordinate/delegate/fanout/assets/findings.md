@@ -1,6 +1,6 @@
 # Findings file contract
 
-Use UTF-8 JSON Lines: one object per line. Give each worker its own file. Blank lines are ignored. Python 3 runs `consolidate.py --source-root <approved-directory> <file> ...`. It prints one JSON object to standard output. The caller saves that output in its authorized scratch location. No network request or source command runs.
+Use UTF-8 JSON Lines: one object per line. Give each worker its own file. Blank lines are ignored. Python 3 runs `consolidate.py --source-root <approved-directory> <file> ...`. It prints one JSON object to standard output. The caller saves that output in its task's scribbles folder, or another place it is allowed to write. No network request or source command runs.
 
 A finding has `kind` set to `finding`, a nonempty `id` unique across the input batch, a nonempty `claim`, a nonempty `source`, `quote` as text or null, `strength`, `applies_to` as text or null, and `source_file` as a local path or null. Strength is one of `seen_or_measured`, `read_at_source`, `inferred`, or `only_said`. Mark recalled knowledge as `from_memory: true` with `only_said`. These fields carry `understand-research`'s semantic meaning. This contract defines how the script reads them.
 

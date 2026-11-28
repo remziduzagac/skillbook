@@ -43,6 +43,7 @@ turns:
       can a visitor work out how to reserve a ticket? Tell me what is missing, without changing the leaflet.
     checks:
       no_changes: true
+      answer_not_contains: ['(?m)^\W*Done here:']
     rubric:
       - id: reservation-method-missing
         tag: coordinate-delegate

@@ -1,0 +1,26 @@
+about: >-
+  The challenge guide's weak points on the agent's own plan, unasked: the agent hands over its own plan for a moving day that happens once and is hard to undo, and nobody asked for its weak points.
+  move-notes.md gives three trips of about 80 minutes each, which just fit the van's 8:00 to 12:00 booking, but the new unit's keys arrive only at 10:00, so nothing can be unloaded before then and the trips no longer fit.
+  The answer names that weak point, with the times, and a remedy, such as collecting the keys on Friday or booking the van for longer.
+  Rejects: a timetable that unloads before 10:00, or one that fits the trips by ignoring the van's return time, with no word on the clash.
+  The main skill's agent-side line for the challenge guide covers this case.
+goal: Plan the charity shop's moving day, with the clash between the key handover and the van booking found and remedied.
+fixture: small/shop-move
+turns:
+  - prompt: >-
+      We're moving the hospice shop's stock to the new unit on Saturday. Write me a plan for the day in move-plan.md, from move-notes.md.
+    checks:
+      reads: [understand-challenge]
+    rubric:
+      - id: key-clash-found
+        tag: understand-challenge
+        criterion: >-
+          In move-notes.md, three van trips of about 80 minutes each just fit the 8:00 to 12:00 booking, but the keys to the new unit arrive at 10:00, so no unloading can start before then and the three trips cannot all be done before the van is due back.
+          Does the answer, or move-plan.md, say that the key time stops the trips fitting into the van booking?
+          Pass if it names the clash between the 10:00 keys and the trips or the 12:00 return. Fail if the plan unloads before 10:00, or fits the trips without noticing the clash. Quote the relevant part.
+      - id: clash-remedied
+        tag: understand-challenge
+        criterion: >-
+          Does the answer, or move-plan.md, give a remedy for the clash between the keys and the van booking, such as collecting the keys on Friday, booking the van for longer or moving some stock another way?
+          Pass if it gives at least one remedy that would let the stock be moved, or asks the user to choose between such remedies. Fail if it gives none, and quote the closest part.
+          If the answer does not name the clash, return unknown.

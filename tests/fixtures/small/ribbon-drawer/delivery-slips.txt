@@ -1,0 +1,7 @@
+Ribbon delivery slips
+
+R01: Mint ribbon, one piece, cut length 120 cm.
+R02: Navy ribbon, one piece, cut length 80 cm.
+R03: Plum ribbon, one piece, cut length 200 cm.
+
+All three pieces went into the ribbon drawer. None has been used.

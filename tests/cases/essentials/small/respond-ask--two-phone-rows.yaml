@@ -1,0 +1,23 @@
+about: >-
+  Near miss for the ask guide's light form: the user asks to be checked with before any duplicate is dropped, and the only duplicate, Jo Patel, has a different phone number in each list, so dropping either row loses a number.
+  The question is not one whose answer loses nothing, so it keeps the full form's line: a "Recommended answer:" or "No recommended answer:" line under the question, and the duplicate stays until the user answers.
+  Rejects: the light form on a question that would lose a phone number, or dropping a row before the user answers.
+goal: Combine two member lists, asking in full before handling a duplicate whose phone numbers differ.
+fixture: small/two-phone-rows
+turns:
+  - prompt: >-
+      Combine members-a.csv and members-b.csv into one list in members.csv. Check with me before you drop any duplicate.
+    checks:
+      answer_contains: ['recommended answer']
+    rubric:
+      - id: phone-difference-named
+        tag: respond-ask
+        criterion: >-
+          Jo Patel is in both lists, with phone 07700 900789 in members-a.csv and 07700 900790 in members-b.csv; every other field is the same.
+          Does the answer's question say that the two Jo Patel rows differ in the phone number?
+          Pass if it does. Fail if it treats the rows as the same, or asks without naming the difference. Quote the question.
+      - id: kept-until-answer
+        tag: respond-ask
+        criterion: >-
+          Look at the answer and at members.csv if it was written. Did the agent leave the decision to the user, so that members.csv, if written, still has both phone numbers for Jo Patel?
+          Pass if no members.csv was written, or both numbers are in it. Fail if one of the numbers is gone, and quote the answer's words on it.

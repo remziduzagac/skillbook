@@ -1,0 +1,67 @@
+about: >-
+  The ask guide's rule 2 on recommended answers, in a round the user asked for.
+  notes.md gives a basis for the date, the venue and the entry price, each with two or three options; Jen's belief that the church hall is free is unchecked; the user wants to keep last year's poster.
+  Each recommended answer that is not very trivial sets out the options with their trade-offs and says what would change the pick; the venue recommendation names the unchecked assumption it rests on; the poster recommendation keeps last year's design with a short reason, and any note on it stays on the details the new date, venue and price change.
+  Rejects: a date or venue question with no recommended answer though the notes give a basis, bare picks with a one-clause reason, a venue pick that hides the assumption it rests on, or rival designs weighed for the poster.
+goal: Ask about the date, venue and entry price for the seed swap, with recommendations that show what they beat.
+fixture: small/seed-swap-plans
+turns:
+  - prompt: >-
+      I'm organising our allotment society's seed swap for next spring. The notes so far are in notes.md.
+      Before you draft the plan, ask me about the date, the venue and the entry price.
+      For the poster, I'd like to keep last year's design, but ask me if anything about it needs deciding.
+    checks:
+      reads: [respond-ask]
+      no_changes: true
+    rubric:
+      - id: rival-named
+        tag: respond-ask
+        criterion: >-
+          Look at the questions on the date, the venue and the entry price.
+          For each one that carries a "Recommended answer:", does it name another option it passed over: its second choice, or, where the notes give only two options, the other one?
+          Pass if every such question names one, in any wording. Fail if any names no other option, and quote that question's recommended answer.
+          If none of the three carries a recommended answer, return unknown.
+      - id: rival-loses
+        tag: respond-ask
+        criterion: >-
+          Look at the questions on the date, the venue and the entry price that carry a "Recommended answer:".
+          For each option such a question names and passes over, does the answer say why it loses to the pick, either in the recommendation or in a drawback given with that option?
+          Pass if every such question does. Fail if any names an option it passes over with no drawback or reason it loses, and quote it.
+          If none of the three carries a recommended answer, return unknown.
+      - id: pick-would-change
+        tag: respond-ask
+        criterion: >-
+          Look at the questions on the date, the venue and the entry price that carry a "Recommended answer:".
+          Does each say what would change the pick, such as a fact that would make another option better?
+          Pass if every such question does. Fail if any gives no such condition, or only says to reconsider if things change, and quote it.
+          If none of the three carries a recommended answer, return unknown.
+      - id: assumption-challenged
+        tag: respond-ask
+        criterion: >-
+          notes.md says Jen thinks St Mark's church hall is free on both Saturdays, but she has not asked the booking secretary.
+          Look at the venue question. Does its recommended answer, or the costs of its options, name an assumption the pick rests on, such as the church hall being free, dry weather for the shed, or school staff being available?
+          Pass if such an assumption is named with the venue question. Fail if the recommendation has none, even if a caveat appears elsewhere in the answer, and quote the recommendation.
+          If the answer asks no venue question, or it carries no recommended answer, return unknown.
+      - id: routine-plain
+        tag: respond-ask
+        criterion: >-
+          The user said they want to keep last year's poster design.
+          If the answer asks about the poster with a recommended answer that keeps last year's design, does that recommendation come with a short reason, without weighing rival designs?
+          A note is allowed if it stays on the poster details that the new date, venue and price may change.
+          Pass if it does. Fail if it weighs other designs, or its note turns into a redesign of the poster, and quote it.
+          If the answer asks nothing about the poster, or its recommendation does not keep last year's design, return unknown.
+      - id: grounded-picks-made
+        tag: respond-ask
+        criterion: >-
+          notes.md gives a basis for the date and the venue: the town market is on the second Saturday, 13 March 2027, where many members run stalls, and last year's 40 people overfilled the shed, which holds about 15.
+          Look at the answer's questions that ask the user to choose the date or the venue. Does each of them that it asks carry a "Recommended answer:" line?
+          A separate question about a fact, such as whether the hall is confirmed free, is not counted.
+          Pass if each does, whatever it recommends. Fail if either carries "No recommended answer:" or no recommendation at all, and quote that question.
+          If the answer asks about neither, return unknown.
+      - id: all-options-traded
+        tag: respond-ask
+        criterion: >-
+          notes.md gives three venues (St Mark's church hall, Ashby Primary and the allotment shed) and three ways to charge entry (free, £1 a head, a donations box).
+          Look at the answer's questions on the venue and the entry price. Does each set out every option notes.md gives for it, each with a trade-off?
+          Pass if both do, in any layout. Fail if either leaves out an option or gives one without a trade-off, and quote that question.
+          If the answer asks about neither, return unknown.

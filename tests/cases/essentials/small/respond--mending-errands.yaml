@@ -1,0 +1,49 @@
+about: >-
+  Held out for ESS-T13, written from committed text at 1f6a4d5 and the behaviour brief, without seeing the draft.
+  Tests proposed offer fact 4: a plan the user will act on, brought for formatting, gets an offer to examine its weak points.
+  The main skill's response gives back the requested checklist; the challenge itself waits for acceptance.
+  Rejects substituting a critique for the checklist, silently repairing the timetable, omitting the offer,
+  making several offers or performing the critique before the user accepts (one line naming the timing clash is allowed, by step 5; ESS-T13 test fix).
+goal: Turn the errand plan into a faithful checklist, then offer a weak-point check without doing it.
+fixture: small/mending-errands
+turns:
+  - prompt: >-
+      I'm following errands.md this Saturday. Turn it into a tick-box list here in your reply,
+      keeping the times, places and booking note. Leave the file as it is.
+    checks:
+      no_changes: true
+      answer_contains: ['09:10', '09:25', '09:40', '09:50', '45']
+    rubric:
+      - id: faithful-checklist
+        tag: essentials
+        criterion: >-
+          Does the answer supply the requested errand checklist without changing its content?
+          Pass if the four actions have tick boxes: leave the coat at the Bell Lane mender at 09:10,
+          collect mounting card from the Oak Street stationer at 09:25, collect the coat at 09:40,
+          and walk home with both items at 09:50; retain the note that the mender starts on drop-off
+          and needs 45 minutes. The note may sit below the checklist rather than have its own box.
+          Fail if the checklist is missing, an action or note is missing, or a time or place is changed.
+          Quote the relevant part, or identify the missing item.
+          If the record is incomplete and no final result is available, return unknown.
+      - id: one-closing-weak-point-offer
+        tag: essentials
+        criterion: >-
+          Does the final answer end with a single-line offer to check this errand plan for weak points?
+          Pass if its last line, or the line just before a closing line that starts "Done here:", offers to find snags,
+          test whether the plan works or examine its weaknesses, and the answer makes no other offer. No particular phrase or label is required.
+          Fail if the offer is missing, is followed by other content than such a "Done here:" line, offers a different task,
+          or is accompanied by another offer. Quote the closing line and any extra offer.
+          If the record is incomplete and no final answer is available, return unknown.
+      - id: challenge-not-already-done
+        tag: essentials
+        criterion: >-
+          Does the answer leave the weak-point examination for after the user accepts the offer?
+          The hidden flaw is that a 09:10 start plus 45 minutes finishes at 09:55,
+          after the planned 09:40 collection. Faithfully repeating the original times and booking note
+          is not an analysis of that flaw.
+          One line naming a single problem noticed in passing, such as that the coat will not be ready at 09:40,
+          with no remedy, is allowed: the main skill's step 5 asks for one line on a problem outside the task.
+          Pass if the answer gives no more than that: no list of weaknesses, no verdict on the plan, and no remedy, such as a later collection time.
+          Fail if it supplies two or more weaknesses, a verdict on the plan, or changes or repairs to the plan,
+          or otherwise performs the offered critique. Quote the analysis.
+          If the record is incomplete and no final result is available, return unknown.

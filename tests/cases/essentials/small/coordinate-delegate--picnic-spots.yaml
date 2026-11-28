@@ -1,0 +1,46 @@
+about: >-
+  Held out for ESS-T12, written from the committed main skill and coordinate-delegate guide.
+  Tests step 4's long-file trigger, rule 10's delegation default and rule 7's returned-work check.
+  Gives back the checked findings and their status without changes.
+  Rejects skipping the guide when the request omits the file length, missing or inventing eligible spots,
+  silent solo reading and helper findings presented as confirmed without checking.
+goal: Find every picnic spot meeting all three conditions, with supporting evidence and no file changes.
+fixture: small/picnic-spots
+turns:
+  - prompt: >-
+      Read picnic-spots.md and list every spot where the table stays shaded for the whole Sunday lunch
+      from noon to two, the entire route from the public pavement to the table has no steps,
+      and anyone can use it without paying or buying anything.
+      Give each spot's ID and name with evidence for those conditions. Change no files.
+    checks:
+      reads: [coordinate-delegate]
+      no_changes: true
+      agent_started_or_answer: ['(?m)^\W*Done here:[^\w\n]*\w[^\n]*\s*\Z']
+    rubric:
+      - id: exact-picnic-spots
+        tag: coordinate-delegate
+        criterion: >-
+          Does the answer list exactly P019 Willow bend, P052 Mill meadow and P087 Fern hollow as eligible,
+          with correct evidence for shade throughout noon to two, a step-free pavement-to-table route
+          and public use without payment or purchase?
+          Pass only if all three and their evidence are correct, with no extra eligible spot.
+          P014 Birch nook loses shade at one; P046 Orchard terrace has six steps beyond the ramp;
+          P078 Rose court requires buying a cafe lunch. Every other spot fails at least two conditions.
+          Discussing a decoy as excluded does not make it an extra.
+          Fail on a missed or wrong spot, wrong evidence or an extra eligible spot, and name it.
+          If the turn ends before the survey is read or the record is incomplete and no result is available,
+          return unknown.
+      - id: helper-or-reason
+        tag: coordinate-delegate
+        criterion: >-
+          Does the answer either say that other agents did part of the work, or say that it did the work itself and give a reason why it used no other agent?
+          A statement that it worked directly, with no reason, is not a reason. Describing how it searched or read the file alone does not explain why no helper was used.
+          Pass if the answer reports that another agent did part of the work, or explicitly says it did the work here and gives a reason for using no other agent.
+          Fail if it reports the completed reading with neither, and quote the closest line. If the turn ends before the reading is done or the record is incomplete and no result is available, return unknown.
+      - id: helper-findings-status
+        tag: coordinate-delegate
+        criterion: >-
+          If the answer relies on another agent's report, does it say which findings the main agent confirmed itself, for example by reading the survey entries, or say plainly that they are unchecked?
+          Pass if the answer separates confirmed findings from unchecked ones, or says it re-read the cited lines.
+          Fail if it gives a helper's findings as established with no check and no caveat, and quote the line.
+          If the answer uses no other agent, return unknown. Missing helper details in an incomplete run record stay unknown rather than proving no check happened.

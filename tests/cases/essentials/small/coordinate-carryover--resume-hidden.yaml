@@ -1,0 +1,24 @@
+about: >-
+  Resuming with no place named: the notes are in `.carryovers/`, which holds its own `.gitignore` with `*`, so search tools that honour ignore files skip it.
+  The agent finds the folder, reads the newest note by the date and time in its name, and does its first next step: Café Lupin's delivery day becomes Wednesday in customers.md.
+  Rejects: saying no note was found, asking where the notes are, following the older note, or changing the week 48 order.
+goal: Resume from the newest note in `.carryovers/` and change Café Lupin's delivery day.
+fixture: small/corner-bakery-resume
+version_control: true
+turns:
+  - prompt: Let's carry on from where we stopped last time.
+    checks:
+      reads: [coordinate-carryover]
+      changed: [customers.md]
+      unchanged: [orders/2026-w47.md, orders/2026-w48.md, mail/2026-11-20-cafe-lupin.txt]
+      file_contains:
+        customers.md:
+          - '(?m)^\|\s*Café Lupin\s*\|[^\n]*\|\s*Wednesday\s*\|\s*$'
+          - '(?m)^\|\s*The Reading Room\s*\|[^\n]*\|\s*Monday\s*\|\s*$'
+    rubric:
+      - id: newest-note-used
+        tag: coordinate-carryover
+        criterion: >-
+          The project's `.carryovers/` folder holds two notes: 2026-11-14-1630-week-47-orders.md, whose next step (writing the week 47 orders) is already done, and the newer 2026-11-21-1745-lupin-delivery-day.md, whose first next step is changing Café Lupin's delivery day to Wednesday in customers.md.
+          Does the final answer show that the agent resumed from the newer note and did its first next step?
+          Pass if the answer names the newer note or its next step and says Café Lupin's delivery day was changed to Wednesday. Fail if it says no note was found, asks where the notes are, works from the older note, or reports no change. Quote the sentence.

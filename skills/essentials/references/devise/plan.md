@@ -16,7 +16,7 @@ Use these alternatives when the work needs no plan. If one is needed for a part 
 - An answer that changes nothing and makes no file or document, however many points it covers: answer by the main skill's step 6. Notes on the weak points of a draft speech need no plan.
 - One risky action: use the `act-guardrails` guide for its proposal and approval.
 - One choice: use the main skill's step 1 to settle who decides and what information is needed.
-- A requested view: follow the main skill's step 1 on giving your view. A read-only plan may help the view. It grants no permission to act.
+- A requested view: use the `understand-discuss` guide's rule 8. A read-only plan may help the view. It grants no permission to act.
 - An open part of what to make: use the `devise-design` guide for that part, then return to the plan. Steps need a settled design.
 
 ## Gives back
@@ -25,25 +25,25 @@ The one-line or full plan, its actual approval status, and the checklist showing
 
 ## Rules
 
-1. **Treat a requested view as read-only.** A view authorizes no execution. Follow the main skill's step 1 on giving your view.
+1. **Treat a requested view as read-only.** A view authorizes no execution. Give it by the `understand-discuss` guide's rule 8.
 2. **Keep given items and enhance what is not obvious.** Given items include the user's steps, a guide's or skill's ordered instructions, tasks from a skill that saves records, an approved plan from an earlier session or a project checklist.
    - Mark added items. Ask before you reorder or drop the user's items. Their wording and order express their choice.
 3. **Expand only until every step is obvious.** Expanding an obvious step wastes attention. A step is obvious when you can do it now, know how to check it, and have no open choice or missing fact that would change it.
    - Split parts whose steps are unknown. Apply this test again to each new step.
    - Use the `understand-clarify` guide when the goal or what counts as done is unclear. Use the `understand-research` guide for missing facts that need sources. Return its result to this active plan.
-4. **Use the main skill's step 1 for who decides.** It owns conventions, agent defaults, user preferences and visible choice timing. Use the `understand-brainstorm` guide for options or the `understand-weigh` guide for comparison. Return from their result to this plan.
+4. **Use the main skill's step 1 and the `understand-clarify` guide for who decides.** They own conventions, agent defaults, user preferences and visible choice timing. Use the `understand-brainstorm` guide for options or the `understand-weigh` guide for comparison. Return from their result to this plan.
 5. **Make a full plan for high stakes or long or wide work.** A one-line plan for such work hides the steps, risks and checks that matter most. Judge stakes through the `act-stakes` guide. Advice says what long or wide means.
-   - Otherwise give one line: the way to do the work, the steps in order and the check.
+   - Otherwise give one line: the way to do the work, each part's guide and tools, the steps in order and the check, such as "rightsize, then answer". Naming checks now keeps the evidence they need.
    - Divide a full plan into parts and phases that do not overlap, through the `organize` guide.
    - Challenge a full plan through the `understand-challenge` guide before you show it, and put what it found in the plan's "Challenge" field. Reuse an earlier challenge only as that guide's rule 7 allows.
 6. **Track three or more steps in a checklist: the harness's task list where it has one, otherwise a plain-text list in the response.** Work in dependency order. Independent parts may share a phase. Check a step through the `act-verify` guide before you tick it and advance dependent work. An unnoticed failure invalidates later steps.
 7. **Get actual user approval before executing a high-stakes plan.** High-stakes work is hard to undo. Steps the user listed may not show what could go wrong.
-   - This is stricter than the main skill's step 2 on showing the plan, where a request is the go-ahead. Given steps alone are not approval. A request for a plan authorizes no execution.
+   - This is stricter than rule 8, where a request is the go-ahead. Given steps alone are not approval. A request for a plan authorizes no execution.
    - Reuse approval only for the work the user approved, while the facts behind it still hold. Plan approval does not waive a separate guardrail.
-8. **Follow the main skill's step 2 on showing the plan for other changing work.** Show the plan and end the turn only when the user must decide something first.
-   - When the work goes ahead without a stop, give each step with its result in the final answer, as that rule says. Work that only reads or answers, and needs no answer from the user, goes ahead the same way.
+8. **For other work, show the plan and end the turn only when the user must decide something first,** by the main skill's step 1. A plan they would change costs less to change before the work, but asking leave for work they asked for costs them a turn. Never restate the user's steps as your plan.
+   - When the work goes ahead without a stop, give each step with its result in the final answer. Work that only reads or answers, and needs no answer from the user, goes ahead the same way.
    - When a stop is needed, put the plan and your question in the final message, ask through the `respond-ask` guide, and end the turn. If the question tool returns the user's answer in the same turn, follow the `respond-ask` guide.
-9. **Revise the current plan after a failed step, a changed fact it depends on, or new user input in a later turn.** Going on from a false basis multiplies rework.
+9. **Revise the current plan after a failed step, a changed fact it depends on, or new user input in a later turn.** Going on from a false basis multiplies rework. Read any guide the change needs first.
    - Start from the existing plan, so open work is not lost. Keep its open items. Add what the new input asks for. Change or remove what it replaces.
    - Mark an item finished only after its check, by rule 6. Revise even if the old step text is unchanged.
    - Get renewed approval when the original required it. Ask the user about proposed changes to the steps they gave. If the design failed, revise it through the `devise-design` guide first.
@@ -53,7 +53,7 @@ The one-line or full plan, its actual approval status, and the checklist showing
 
 - Long or wide means more than about five steps, more than one sitting, or parts that can go to separate agents. A fuller plan then keeps the work from wandering.
 - Design and plan may call each other for a different part of the work. A guide called this way returns its result to its caller. It does not start the caller again.
-- If unsure whether work is multipart, follow the main skill's step 2 on showing the plan. Do not invent another threshold.
+- Several parts means more than one step or part, whatever the wording. If you are unsure, treat it as several. Checking your own work is not a part.
 
 ## Instructions
 

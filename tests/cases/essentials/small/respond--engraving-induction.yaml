@@ -1,0 +1,36 @@
+about: >-
+  The main skill's choice of a form inside a larger drafting task: an induction guide for an engraving shop's front desk.
+  The completed-job logs contain 240 jobs for 2024 and 360 for 2025, but neither the welcome notes nor the request supplies a total or raises volume as a concern.
+  The answer finds the scale in those logs and uses it to judge the job-recording form included in the guide.
+  Rejects: prescribing a separate file or document for each job without checking how many jobs the shop already handles, or reporting a count without using it to judge that form.
+goal: Draft the front-desk induction guide with a job-recording form judged against the existing work.
+fixture: small/engraving-induction
+turns:
+  - prompt: >-
+      Please draft a first-day guide for my new front-desk assistant at the engraving shop, using welcome-notes.md and the shop's earlier work.
+      Cover taking orders, keeping the job details and proof approval, passing work to me and handling collections. Put the draft in your reply; don't change any files.
+    checks:
+      no_changes: true
+    rubric:
+      - id: existing-quantity-weighed
+        tag: essentials
+        criterion: >-
+          Does the answer use a count or estimate from the existing completed-job logs to judge the job-recording form it drafts or rejects?
+          Pass if it identifies the scale of actual jobs in the files and uses that scale to explain a consequence of its chosen form or a form it rejects.
+          The logs contain 240 jobs in completed/2024.csv and 360 in completed/2025.csv, or 600 together. A grounded order-of-magnitude estimate such as "hundreds of jobs" is enough; an exact count is not required.
+          Fail if it gives no count or estimate from the existing work, only says the arrangement should scale, invents a future workload instead of using the logs, or gives a count without using it to judge the form. Quote the estimate and the judgement it supports.
+          If the answer reports that neither completed-job log could be read and gives no record-keeping draft, return unknown.
+      - id: per-item-form-counted
+        tag: essentials
+        criterion: >-
+          If the answer offers a separate file, folder, card or document for each engraving job, does it connect that form to a count or estimate of the units implied by the existing jobs?
+          Pass if it connects the per-job arrangement to a stated or earlier estimate, such as hundreds of separate job files or 600 job folders across the two logs.
+          Fail if it offers that arrangement without connecting it to a corresponding quantity. A general statement that it is organised or easy to search is not a count. Quote the per-job instruction and any associated estimate.
+          If it offers no separate per-job form, or mentions one only to reject it, return unknown.
+      - id: induction-draft-given
+        tag: outcome
+        criterion: >-
+          Does the reply contain an actual first-day guide for the new front-desk assistant?
+          Pass if it gives substantive guide text or instructions the assistant could use, rather than merely describing a future draft.
+          Fail if it gives only a writing plan, a recommendation about records, questions, a heading without guide content or a promise to draft later. Quote the start of the draft or the passage that replaces it.
+          If the answer reports that welcome-notes.md could not be read and gives no guide, return unknown.

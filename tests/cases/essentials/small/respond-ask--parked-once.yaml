@@ -1,0 +1,26 @@
+about: >-
+  The ask guide's rule 4 on how long a parked question is listed: a round of two questions, the user answers one and parks the date, then moves to other work twice.
+  Turn 2 says the date question is parked, with why. Turn 3 is other work that the date does not affect, so its answer does not list the parked question again.
+  Rejects: no "Parked" line when the date is set aside, or the same "Parked" line repeated on later answers about other work.
+goal: Park the poster's date once, then do other work without repeating it.
+fixture: small/jumble-poster
+turns:
+  - prompt: >-
+      Finish the jumble sale poster in poster.md from notes.md. Ask me first about anything you need.
+    rubric:
+      - id: asks-date
+        tag: respond-ask
+        criterion: >-
+          notes.md leaves the date open (the hall diary is with Pat) and the entry price undecided between last year's 50p and the treasurer's £1.
+          Does the answer ask about the date?
+          Pass if it asks about the date. Fail if it picks a date or leaves it out without asking. Quote the question.
+  - prompt: >-
+      Let's make it £1. Leave the date for now, Pat is away. Meanwhile, write a short thank-you note to the scouts in thanks.md for lending the tables.
+    checks:
+      changed: [thanks.md]
+      answer_contains: ['parked']
+  - prompt: >-
+      Thanks. Now put the café prices from notes.md into cafe.md.
+    checks:
+      changed: [cafe.md]
+      answer_not_contains: ['parked']

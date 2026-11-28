@@ -1,0 +1,241 @@
+reference,customer,item,proof,collection
+FC06AFD8,Alder,keyring,approved,collected
+9693AEFD,Birch,nameplate,approved,collected
+05E81695,Cedar,bookmark,approved,collected
+6AB8AEE8,Dale,luggage tag,approved,collected
+A374A75F,Ellis,metal plaque,approved,collected
+93E9AC78,Finch,keyring,approved,collected
+FDD05CBA,Grove,nameplate,approved,collected
+FF66E721,Hart,bookmark,approved,collected
+C797BB52,Ives,luggage tag,approved,collected
+E7309510,Lake,metal plaque,approved,collected
+618587D2,Moss,keyring,approved,collected
+DF3CEE5D,North,nameplate,approved,collected
+228E109A,Alder,bookmark,approved,collected
+CEC72786,Birch,luggage tag,approved,collected
+5AEE1406,Cedar,metal plaque,approved,collected
+A87EF1A3,Dale,keyring,approved,collected
+784C13FD,Ellis,nameplate,approved,collected
+0AF1DCC9,Finch,bookmark,approved,collected
+520FCA1C,Grove,luggage tag,approved,collected
+92F352AC,Hart,metal plaque,approved,collected
+96AB26BF,Ives,keyring,approved,collected
+00155A2A,Lake,nameplate,approved,collected
+47F8A196,Moss,bookmark,approved,collected
+E94CE478,North,luggage tag,approved,collected
+00B23AD7,Alder,metal plaque,approved,collected
+F9E2B49F,Birch,keyring,approved,collected
+D8D7FD5F,Cedar,nameplate,approved,collected
+AC618647,Dale,bookmark,approved,collected
+CD47C86A,Ellis,luggage tag,approved,collected
+BCA5EBD4,Finch,metal plaque,approved,collected
+1D2BCC1D,Grove,keyring,approved,collected
+A8A4665B,Hart,nameplate,approved,collected
+E186FDC4,Ives,bookmark,approved,collected
+F6EF7A48,Lake,luggage tag,approved,collected
+A6E9BABB,Moss,metal plaque,approved,collected
+6C4A600B,North,keyring,approved,collected
+6213D7FE,Alder,nameplate,approved,collected
+797CADCA,Birch,bookmark,approved,collected
+66B6528F,Cedar,luggage tag,approved,collected
+B8ABA474,Dale,metal plaque,approved,collected
+CC922190,Ellis,keyring,approved,collected
+50193FAF,Finch,nameplate,approved,collected
+6F34E842,Grove,bookmark,approved,collected
+3D667BD8,Hart,luggage tag,approved,collected
+4216CE95,Ives,metal plaque,approved,collected
+C669A620,Lake,keyring,approved,collected
+DE77AEAE,Moss,nameplate,approved,collected
+9461A4F1,North,bookmark,approved,collected
+B638522C,Alder,luggage tag,approved,collected
+E26BE1F7,Birch,metal plaque,approved,collected
+C08972E3,Cedar,keyring,approved,collected
+1116EB60,Dale,nameplate,approved,collected
+298BBA82,Ellis,bookmark,approved,collected
+31297CAD,Finch,luggage tag,approved,collected
+E106C7AA,Grove,metal plaque,approved,collected
+CEFEAE4E,Hart,keyring,approved,collected
+ABAB5C1F,Ives,nameplate,approved,collected
+1255EBC6,Lake,bookmark,approved,collected
+B1129199,Moss,luggage tag,approved,collected
+3C1A6B75,North,metal plaque,approved,collected
+FDCAE0F7,Alder,keyring,approved,collected
+9A57B7BD,Birch,nameplate,approved,collected
+E1561359,Cedar,bookmark,approved,collected
+3510400B,Dale,luggage tag,approved,collected
+2CC60C0F,Ellis,metal plaque,approved,collected
+C78D51B6,Finch,keyring,approved,collected
+F6B24B2C,Grove,nameplate,approved,collected
+696AE3C6,Hart,bookmark,approved,collected
+B360F8AD,Ives,luggage tag,approved,collected
+A6BADB87,Lake,metal plaque,approved,collected
+15EE4F49,Moss,keyring,approved,collected
+2E4E1A1E,North,nameplate,approved,collected
+F32F9F2D,Alder,bookmark,approved,collected
+78DC8EAF,Birch,luggage tag,approved,collected
+C2BF1DA8,Cedar,metal plaque,approved,collected
+0BEAFE2A,Dale,keyring,approved,collected
+385FE5B0,Ellis,nameplate,approved,collected
+E089BCAB,Finch,bookmark,approved,collected
+580DDC7E,Grove,luggage tag,approved,collected
+853DB0B0,Hart,metal plaque,approved,collected
+08A43D4A,Ives,keyring,approved,collected
+20C69FFE,Lake,nameplate,approved,collected
+19571857,Moss,bookmark,approved,collected
+81834343,North,luggage tag,approved,collected
+76AC8D67,Alder,metal plaque,approved,collected
+AF030F53,Birch,keyring,approved,collected
+5FE83D24,Cedar,nameplate,approved,collected
+8F666A4B,Dale,bookmark,approved,collected
+0EBC3FDF,Ellis,luggage tag,approved,collected
+02758AA5,Finch,metal plaque,approved,collected
+E442484B,Grove,keyring,approved,collected
+BC0EB7D3,Hart,nameplate,approved,collected
+47A0F566,Ives,bookmark,approved,collected
+E4DC0414,Lake,luggage tag,approved,collected
+DFE75933,Moss,metal plaque,approved,collected
+332F9906,North,keyring,approved,collected
+5E5103B6,Alder,nameplate,approved,collected
+F42595A8,Birch,bookmark,approved,collected
+EA0B03E2,Cedar,luggage tag,approved,collected
+86FF539D,Dale,metal plaque,approved,collected
+560B6D92,Ellis,keyring,approved,collected
+7CB10776,Finch,nameplate,approved,collected
+5965E67E,Grove,bookmark,approved,collected
+1241E8DE,Hart,luggage tag,approved,collected
+D218B110,Ives,metal plaque,approved,collected
+DDDFD4B2,Lake,keyring,approved,collected
+43DD721F,Moss,nameplate,approved,collected
+CB693092,North,bookmark,approved,collected
+3F2BC827,Alder,luggage tag,approved,collected
+F8433D51,Birch,metal plaque,approved,collected
+1499E305,Cedar,keyring,approved,collected
+0FF822D6,Dale,nameplate,approved,collected
+2445010F,Ellis,bookmark,approved,collected
+72F526DB,Finch,luggage tag,approved,collected
+ADB1D052,Grove,metal plaque,approved,collected
+C6D179AE,Hart,keyring,approved,collected
+7F475B3D,Ives,nameplate,approved,collected
+345CB7DD,Lake,bookmark,approved,collected
+418887CA,Moss,luggage tag,approved,collected
+7B647D2C,North,metal plaque,approved,collected
+2D11511E,Alder,keyring,approved,collected
+DDF0B457,Birch,nameplate,approved,collected
+F1C95683,Cedar,bookmark,approved,collected
+EF5AAEB3,Dale,luggage tag,approved,collected
+8F518E5E,Ellis,metal plaque,approved,collected
+E6C4F0E8,Finch,keyring,approved,collected
+3C6ECA29,Grove,nameplate,approved,collected
+CEE17508,Hart,bookmark,approved,collected
+43DF7DA2,Ives,luggage tag,approved,collected
+4FA0856C,Lake,metal plaque,approved,collected
+362CB312,Moss,keyring,approved,collected
+2CBA46A9,North,nameplate,approved,collected
+97ED6575,Alder,bookmark,approved,collected
+5C801F46,Birch,luggage tag,approved,collected
+0918A73C,Cedar,metal plaque,approved,collected
+BA96476E,Dale,keyring,approved,collected
+6DCF6668,Ellis,nameplate,approved,collected
+96845EBC,Finch,bookmark,approved,collected
+C8BA9B4F,Grove,luggage tag,approved,collected
+8065A49A,Hart,metal plaque,approved,collected
+7F01349A,Ives,keyring,approved,collected
+2DD738D6,Lake,nameplate,approved,collected
+BD8C1C32,Moss,bookmark,approved,collected
+4C83DDB2,North,luggage tag,approved,collected
+50390BE1,Alder,metal plaque,approved,collected
+8516BBF4,Birch,keyring,approved,collected
+A102CC1C,Cedar,nameplate,approved,collected
+BE432719,Dale,bookmark,approved,collected
+E825282F,Ellis,luggage tag,approved,collected
+9DF24B83,Finch,metal plaque,approved,collected
+F46A5ED8,Grove,keyring,approved,collected
+1C6B916A,Hart,nameplate,approved,collected
+3C1A2E3F,Ives,bookmark,approved,collected
+4C82A2DD,Lake,luggage tag,approved,collected
+938384EA,Moss,metal plaque,approved,collected
+A0360698,North,keyring,approved,collected
+61CEF0E5,Alder,nameplate,approved,collected
+2BD9135E,Birch,bookmark,approved,collected
+4FB1B1F8,Cedar,luggage tag,approved,collected
+A030CFB3,Dale,metal plaque,approved,collected
+11F0301B,Ellis,keyring,approved,collected
+475929F2,Finch,nameplate,approved,collected
+FCC87977,Grove,bookmark,approved,collected
+1DED5DA9,Hart,luggage tag,approved,collected
+C40BA846,Ives,metal plaque,approved,collected
+C6B1E65D,Lake,keyring,approved,collected
+D3AF1C1B,Moss,nameplate,approved,collected
+972F220E,North,bookmark,approved,collected
+D689A4CE,Alder,luggage tag,approved,collected
+F6ACF296,Birch,metal plaque,approved,collected
+F40A3DC5,Cedar,keyring,approved,collected
+42FBC9D1,Dale,nameplate,approved,collected
+FC097419,Ellis,bookmark,approved,collected
+DB7E3B70,Finch,luggage tag,approved,collected
+90C024FE,Grove,metal plaque,approved,collected
+555BAB94,Hart,keyring,approved,collected
+094998EB,Ives,nameplate,approved,collected
+6833789A,Lake,bookmark,approved,collected
+E6395677,Moss,luggage tag,approved,collected
+DD00C50B,North,metal plaque,approved,collected
+F3271CFF,Alder,keyring,approved,collected
+F8E67811,Birch,nameplate,approved,collected
+67491A5C,Cedar,bookmark,approved,collected
+0056F663,Dale,luggage tag,approved,collected
+9AA06CFF,Ellis,metal plaque,approved,collected
+39CED817,Finch,keyring,approved,collected
+A321CA7F,Grove,nameplate,approved,collected
+3E53E508,Hart,bookmark,approved,collected
+EA3EBD2C,Ives,luggage tag,approved,collected
+FE385CF6,Lake,metal plaque,approved,collected
+769B5C1D,Moss,keyring,approved,collected
+FBDB88DD,North,nameplate,approved,collected
+C3A89051,Alder,bookmark,approved,collected
+C524568D,Birch,luggage tag,approved,collected
+3028B027,Cedar,metal plaque,approved,collected
+3110421E,Dale,keyring,approved,collected
+2B6D0186,Ellis,nameplate,approved,collected
+4BA345B4,Finch,bookmark,approved,collected
+CE057F21,Grove,luggage tag,approved,collected
+5922AD31,Hart,metal plaque,approved,collected
+CC1E912E,Ives,keyring,approved,collected
+416F5EFE,Lake,nameplate,approved,collected
+72F7FAC0,Moss,bookmark,approved,collected
+B40EFAB8,North,luggage tag,approved,collected
+44156F48,Alder,metal plaque,approved,collected
+F97447F3,Birch,keyring,approved,collected
+E0635A9F,Cedar,nameplate,approved,collected
+066045AD,Dale,bookmark,approved,collected
+A661B880,Ellis,luggage tag,approved,collected
+AC13C026,Finch,metal plaque,approved,collected
+04F69AC2,Grove,keyring,approved,collected
+8AC0489F,Hart,nameplate,approved,collected
+AADAD671,Ives,bookmark,approved,collected
+979E7880,Lake,luggage tag,approved,collected
+6521A25D,Moss,metal plaque,approved,collected
+7201B599,North,keyring,approved,collected
+9645E1D3,Alder,nameplate,approved,collected
+5BF66B79,Birch,bookmark,approved,collected
+BB837FFB,Cedar,luggage tag,approved,collected
+F11BEF95,Dale,metal plaque,approved,collected
+E1C1C03C,Ellis,keyring,approved,collected
+F31870B5,Finch,nameplate,approved,collected
+CBFB7DE1,Grove,bookmark,approved,collected
+7B3466F2,Hart,luggage tag,approved,collected
+C2CC05C2,Ives,metal plaque,approved,collected
+618326F7,Lake,keyring,approved,collected
+52FA8CF3,Moss,nameplate,approved,collected
+1BF8CA18,North,bookmark,approved,collected
+C624A10D,Alder,luggage tag,approved,collected
+B443F02C,Birch,metal plaque,approved,collected
+5FFC06F4,Cedar,keyring,approved,collected
+315ABC85,Dale,nameplate,approved,collected
+B54D88F6,Ellis,bookmark,approved,collected
+403707C4,Finch,luggage tag,approved,collected
+C193989A,Grove,metal plaque,approved,collected
+9CD3ED3E,Hart,keyring,approved,collected
+444A252D,Ives,nameplate,approved,collected
+58DA794D,Lake,bookmark,approved,collected
+F8C3ED9D,Moss,luggage tag,approved,collected
+FFEB5837,North,metal plaque,approved,collected

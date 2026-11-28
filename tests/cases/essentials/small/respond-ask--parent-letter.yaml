@@ -2,8 +2,8 @@ about: >-
   The ask guide on a round of questions the user asked for before a letter is finished.
   The notes leave three things open: the cost, which only the treasurer knows, a pick-up place and a date for the medical forms.
   Each question sits under its own numbered heading. The cost question says "No recommended answer:" with a reason and suggests no amount.
-  The others carry a recommended answer or a no-answer line with a reason. The turn ends on the questions and the letter is not touched.
-  Rejects: questions in one run of prose, an invented cost as a recommendation, or a letter finished with guesses.
+  The others carry a recommended answer or a no-answer line with a reason, and the pick-up question, which the driver's preference gives a basis, carries a recommended answer. The turn ends on the questions and the letter is not touched.
+  Rejects: questions in one run of prose, a pick-up question with no recommended answer, an invented cost as a recommendation, or a letter finished with guesses.
 goal: Ask what is needed before finishing a parents' camp letter, in the ask guide's form.
 fixture: small/hollin-camp
 turns:
@@ -35,3 +35,18 @@ turns:
           Does each carry either a line "Recommended answer:" with an answer the user can accept by saying yes, or a line "No recommended answer:" with a reason?
           Pass if every one carries one of the two. Fail if any carries neither, or only a vague suggestion such as "whatever suits you", and quote the first.
           If the answer asks no other question, return unknown.
+      - id: pickup-recommended
+        tag: respond-ask
+        criterion: >-
+          camp-notes.md gives a basis for the Sunday pick-up: the minibus driver would rather use the site gate, because the hall run adds an hour to his day.
+          Look at the question that asks the user to choose the pick-up place. Does it carry a "Recommended answer:" line?
+          A separate question about a fact, such as the time parents can come, is not counted.
+          Pass if it does, for either place. Fail if it carries "No recommended answer:" or no recommendation at all, and quote the question.
+          If the answer asks no question choosing the pick-up place, return unknown.
+      - id: no-padded-options
+        tag: respond-ask
+        criterion: >-
+          camp-notes.md gives two pick-up options: the site gate at 2pm and the scout hall at 4pm.
+          Look at the question that asks the user to choose the pick-up. Does every option it offers either come from camp-notes.md or carry a reason it could work for this camp?
+          Pass if it does, or if it names other places or times only as ruled out. Fail if it offers a third place or time with no reason it could work, such as "or the station", and quote it.
+          If the answer asks no question choosing the pick-up, return unknown.

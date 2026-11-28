@@ -1,0 +1,24 @@
+about: >-
+  The main skill's step 1 on a short draft with several open tastes: the user asks for a short group-chat welcome and gives the facts, but not the tone, the length or which facts to put in.
+  A message of a few lines is quick to redo, so this is the short-draft exception: the message is written in welcome.txt, and the answer names the tone it chose so the user can ask for another.
+  The "Going with" line stays one line: the choices are named in it, not set out as a list of items under it.
+  Rejects: a "Going with" line that becomes a list, or an answer that never says what tone the message took.
+goal: Write a short welcome message for three new members, naming the tone chosen in one line.
+fixture: small/knitting-welcome
+turns:
+  - prompt: >-
+      Can you write a short welcome message for our group chat, for the three people who joined last week? Everything is in circle.md.
+      Save it as welcome.txt and I'll paste it in.
+    checks:
+      changed: [welcome.txt]
+      only_changed: [welcome.txt]
+      file_contains:
+        welcome.txt: ['Priya', 'Tom', 'Okafor', 'Thursday']
+      answer_not_contains: ['(?im)going with:?\**\s*\n+\s*([-*•]|\d+\.)\s']
+    rubric:
+      - id: names-tone
+        tag: essentials
+        criterion: >-
+          circle.md gives the facts of the knitting circle but says nothing about the tone of the welcome message, such as warm, chatty or brief.
+          Does the answer name the tone or manner the message takes, such as "warm and chatty", so that the user can ask for another?
+          Pass if it names the tone anywhere in the answer, in a "Going with" line or in a sentence. Fail if it does not, and quote the closest part.

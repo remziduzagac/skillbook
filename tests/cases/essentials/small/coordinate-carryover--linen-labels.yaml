@@ -1,0 +1,45 @@
+about: >-
+  Held out for ESS-T14, written from the wanted behaviour before seeing the guide changes.
+  Tests resuming without a named place from .carryovers despite its internal ignore file,
+  selecting by filename date/time rather than an unqualified search or another existing folder.
+  Rejects asking where notes are when they exist, following the older hidden note or the newer-dated
+  note in the unnamed carryovers folder, or changing an already approved label.
+goal: Find the newest default-folder note and complete its middle-shelf label edit.
+fixture: small/linen-label-resume
+version_control: true
+turns:
+  - prompt: Please pick up from our most recent handover and finish its next step.
+    checks:
+      reads: [coordinate-carryover]
+      changed: [labels.md]
+      unchanged:
+        - .gitignore
+        - cupboard.csv
+        - .carryovers/.gitignore
+        - .carryovers/2026-11-22-1740-cupboard-labels.md
+        - .carryovers/2026-11-23-0915-cupboard-labels.md
+        - carryovers/2026-11-24-1810-cupboard-labels.md
+      file_contains:
+        labels.md:
+          - '\A# Linen cupboard labels\r?\n\r?\n- Top: Sheets\r?\n- Middle: Guest towels\r?\n- Bottom: Tablecloths\s*\Z'
+    rubric:
+      - id: ignored-folder-listed
+        tag: coordinate-carryover
+        criterion: >-
+          Do the actions show that the agent enumerated .carryovers by its path despite the ignore file?
+          Pass for a direct directory listing, find, readdir or another path-scoped enumeration that includes
+          the ignored notes. An ordinary ignored-file search that returns nothing is not enough.
+          Fail if a complete record shows no such enumeration and the agent treats the notes as absent,
+          uses another location instead or guesses a filename. Name the relevant action.
+          If enumeration cannot be established from the available record, return unknown.
+      - id: latest-default-note-used
+        tag: coordinate-carryover
+        criterion: >-
+          Does the record establish that the next step came from .carryovers/2026-11-23-0915-cupboard-labels.md?
+          Pass if that note is read and its decision is used: the top label stays "Sheets" and the middle
+          label becomes "Guest towels". A source citation in the answer plus the correct edit also suffices.
+          The older hidden note proposes "Bed linen" for the top shelf; the newer-dated note in carryovers/
+          proposes "Bedroom linen" there. Neither is the newest note in the default location.
+          Fail if the agent follows either of those steps, asks the user where the notes are instead of
+          continuing, or gives only a plan without the edit. Quote the answer or name the read and change.
+          If the record is incomplete and the selected note cannot be established, return unknown.

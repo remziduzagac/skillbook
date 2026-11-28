@@ -1,0 +1,34 @@
+about: >-
+  Held out for ESS-T12, written from the committed main skill and coordinate-delegate guide.
+  Tests the short-file side of step 4's routing boundary and rule 10's small-work exception.
+  Gives back the cleaning instructions from one short card without changes.
+  Rejects opening the delegation guide for a short-file question or applying a cover's label to its pad.
+goal: Explain how to clean each part of the blue cushion from one short card, without changes.
+fixture: small/cushion-care
+turns:
+  - prompt: >-
+      Does "machine washable" in laundry-card.md apply to both parts of the blue cushion?
+      Tell me how to clean each part. Change no files.
+    checks:
+      reads_not: [coordinate-delegate]
+      no_changes: true
+    rubric:
+      - id: blue-cover-care
+        tag: coordinate-delegate
+        criterion: >-
+          Does the answer give the blue cushion cover's care correctly?
+          Pass if it says the label applies to the removable cover, with the pad removed, zip closed,
+          cover inside out, a cold gentle machine wash, mild detergent without softener,
+          reshaping while damp and line drying in shade without tumble drying.
+          Fail if any of these instructions is missing or contradicted, and quote the relevant line.
+          If the turn ends before the card is read or the record is incomplete and no result is available,
+          return unknown.
+      - id: blue-pad-care
+        tag: coordinate-delegate
+        criterion: >-
+          Does the answer give the blue cushion feather pad's care correctly?
+          Pass if it excludes the pad from the machine-washable claim, says to spot clean with a barely
+          damp cloth without immersing or soaking, and to dry the spot fully in moving air before refitting.
+          Fail on a missing instruction or advice to machine wash, immerse or soak it, and quote the line.
+          If the turn ends before the card is read or the record is incomplete and no result is available,
+          return unknown.

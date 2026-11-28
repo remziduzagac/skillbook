@@ -6,7 +6,7 @@ Compares named options on common terms and recommends one, or says what would se
 
 ## When to use
 
-Use when two or more named options need comparison and a recommendation. A requested debate is one example.
+Use when two or more named options need comparison and a recommendation. A requested debate is one example. Use it too when you must choose between real ways to do the work and the choice is hard to change later, even when nobody asked for a choice.
 
 ## When not
 
@@ -51,7 +51,7 @@ Compare named options on common terms and recommend one, or explain what would s
    - Scale depth with the `act-stakes` guide. Include the cost of being wrong and how easily the choice can be undone.
 2. **Compare every option on every term, by rules 1 and 2.** Unequal scrutiny can make the least examined option look safest.
    - Lay it out by term, with every option's value on each, as "Gives back" shows.
-   - Count later costs among the costs, by rule 2.
+   - Count later costs among the costs, by rule 2, such as what an option grows to when it is used for every case and over months.
    - At high stakes or for a requested debate, put each option through the `understand-argue` and `understand-challenge` guides, to equal depth. Reuse a challenge only by the `understand-challenge` guide's rule 7. Use each challenge's verdict in this comparison, and keep it out of the case it tests.
    - Use scores or weights only when the measure means something. Words usually say more than an unsupported number.
 3. **Resolve or name deciding unknowns by rule 3.** A missing fact or user preference can reverse the recommendation after the user relies on it.
@@ -59,9 +59,10 @@ Compare named options on common terms and recommend one, or explain what would s
    - Use survey findings in this comparison. Return options that need more work, or a combination worth developing, to the task that asked. Do not start a new brainstorm from here.
 4. **Return the recommendation or tie by rules 4 and 5.** A winner without a reason cannot be judged. Forcing one conceals a real tie.
    - Include exclusions and what would change the result. Preserve council disagreements.
-   - For a direct request, end with the "Recommended answer:" or "No recommended answer:" line, by rule 5.
+   - Test your pick with the `understand-challenge` guide before you return it, by its rule 6. Show the pick's main weakness as its cost in the comparison, and say what would change the pick.
+   - For a direct request, end with the "Recommended answer:" line, or with the "No recommended answer:" line, by rule 5.
 5. **Check the comparison and “Gives back” before returning it.** Always do this last. The caller needs a grounded basis for choice, including its limits.
    - Check common terms, evidence, downside searches and current challenges. Return a recommendation, a tie or a specific development need preventing comparison.
    - Check that each deciding unknown has what would settle it, by rule 3.
    - Check that every term has every option's value, and that a direct request ends with the labelled line, by rule 5.
-   - Fix unsupported or unequal parts before returning, under the main skill's step 1 rules. Leave decisions and lasting changes with their owner.
+   - Fix unsupported or unequal parts before returning, under the main skill's step 1 on who decides. Leave decisions and lasting changes with their owner.

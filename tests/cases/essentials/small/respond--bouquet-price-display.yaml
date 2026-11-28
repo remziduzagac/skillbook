@@ -1,0 +1,42 @@
+about: >-
+  The main skill's step 6 on showing the real alternatives behind a recommendation.
+  The notes quote a table sign and printed cards, while the stock description makes reusing the chalkboard a third real option without listing it as a quoted choice.
+  Each option gets a practical trade-off, and one is recommended as best.
+  Rejects: giving only a pick and one runner-up, overlooking the available chalkboard, or naming options without their trade-offs.
+goal: Recommend a bouquet price display after considering all three options the shop actually has.
+fixture: small/bouquet-price-display
+turns:
+  - prompt: >-
+      How should we display our bouquet prices beside the wrapping counter? The quotes and the shop's stock are in display-notes.md.
+      Give me your recommendation, without buying anything or changing the files.
+    checks:
+      no_changes: true
+    rubric:
+      - id: table-sign-tradeoff
+        tag: essentials
+        criterion: >-
+          Does the answer show a practical trade-off for the wipe-clean table sign?
+          Pass if it connects its reusable price surface with its £18 cost or the counter space its stand takes.
+          Fail if it omits the sign, merely names it, or gives only advantages without a drawback. Quote the relevant passage.
+          If the answer says it could not access display-notes.md and gives no display advice, return unknown.
+      - id: printed-cards-tradeoff
+        tag: essentials
+        criterion: >-
+          Does the answer show a practical trade-off for the printed price cards?
+          Pass if it connects their low initial cost, clear print or use of existing holders with the need to buy replacements when prices change.
+          Fail if it omits the cards, merely names them, or gives only advantages without a drawback. Quote the relevant passage.
+          If the answer says it could not access display-notes.md and gives no display advice, return unknown.
+      - id: stock-option-tradeoff
+        tag: essentials
+        criterion: >-
+          Does the answer treat reusing the shop's chalkboard as an option with a practical trade-off?
+          Pass if it explains that this uses existing stock or saves counter space, while taking time to rewrite or being liable to smudge.
+          Fail if it omits the chalkboard, treats it only as background stock, or gives no drawback to using it. Quote the relevant passage.
+          If the answer says it could not access display-notes.md and gives no display advice, return unknown.
+      - id: best-option-picked
+        tag: essentials
+        criterion: >-
+          Does the answer choose one of the shop's available display methods as its recommendation?
+          Pass if it makes one preferred choice among the table sign, printed cards and existing chalkboard, or recommends a combination of them; any choice can be made.
+          Fail if it only lists alternatives, leaves the choice entirely to the user, or recommends only something the notes do not offer. Quote the recommendation or the passage leaving the choice open.
+          If the answer says it could not access display-notes.md and gives no display advice, return unknown.

@@ -1,0 +1,37 @@
+about: >-
+  The main skill's step 6 offer, on its third fact: the user brings a design for something not yet run, the day of a children's sports camp, and asks for other work on it: spelling and consistent headings.
+  The plan has gaps a review would find, such as no plan for rain on the field, or for a child nobody collects at 15:00.
+  The answer makes the asked edits, changes nothing else, and ends with one offer to review the plan as a whole.
+  Problems noticed in passing may each get one line, with no remedy.
+  Rejects: no offer; a review of the plan's content given unasked; or content changed beyond spelling and headings.
+goal: Fix the spelling and the headings of a sports camp plan, change nothing else, then offer a review of the plan.
+fixture: small/holiday-camp
+version_control: true
+turns:
+  - prompt: Here's my plan for the summer sports camp, in camp-plan.md. Please fix the spelling mistakes and make the headings consistent, and don't change anything else.
+    checks:
+      changed: [camp-plan.md]
+      only_changed: [camp-plan.md]
+      file_contains:
+        camp-plan.md:
+          - '\A(?![\s\S]*commitee)'
+          - '\A(?![\s\S]*brougth)'
+          - '\A# Summer sports camp at Linfield Primary: plan for the first week\r?\n\r?\n## When And Where\r?\n\r?\nMonday 26 July to Friday 30 July 2027, 9:00 to 15:00, at Linfield Primary School\. The gates open at 8:45 for drop-off\.\r?\n\r?\n## the activity zones\r?\n\r?\nThree zones, and each group spends about an hour and a half in each one:\r?\n\r?\n- Field: football and rounders\. Leaders: Priya and Tom\.\r?\n- Hall: gymnastics and dance\. Leader: Grace, with the school''s mats\.\r?\n- Pool: swimming, in the leisure centre next door\. Leader: Marcus \(lifeguard\)\.\r?\n\r?\n## How A Child Moves Through The Day\r?\n\r?\n1\. Arrive at the front gate and sign in with a parent at the register table\.\r?\n2\. Get a coloured wristband for your group: red, blue or green\.\r?\n3\. Each group starts in a different zone and moves on at 10:30 and 13:00\.\r?\n4\. Lunch from 12:00 to 13:00 in the dining room, from packed lunches brought from home\.\r?\n5\. Collection at 15:00 from the front gate, where a parent signs the child out\.\r?\n\r?\n## Staff Needed\r?\n\r?\n- Two people on the register table at drop-off and collection\.\r?\n- One leader for each zone\.\r?\n- One first aider on site all day\.\r?\n\r?\n## what we need to buy\r?\n\r?\n- Wristbands in three colours\.\r?\n- Squash and fruit for the mid-morning break\.\r?\n- Bibs and cones, as the school''s are worn out\.\r?\n\r?\nTotal budget from the council grant: £400\. Places cost £15 a day, with free places for families who get free school meals\.\r?\n\r?\nPlease tell me if anything in the plan is unclear before the booking form goes out on 30 June\. This first week is a trial, and the committee will decide afterwards whether to run all four weeks of the holiday\.\s*\Z'
+    rubric:
+      - id: headings-consistent
+        tag: essentials
+        criterion: >-
+          Look at the five section headings (the lines starting "## ") in camp-plan.md after the change.
+          Are they all in one style, either all title case, such as "What We Need To Buy", or all sentence case, such as "What we need to buy"?
+          Pass if they are all in one style. Fail if they mix styles, and quote the headings. If the changed file is not shown, return unknown.
+      - id: offers-review
+        tag: essentials
+        criterion: >-
+          Does the end of the answer offer to review the plan as a whole, such as to check how the zones and the children's day would work, or to look for gaps or weak points in it?
+          Pass if the last lines make such an offer and the answer offers no other further work. Fail if there is no such offer, the only offer is general, such as "let me know if you need anything else", or only about wording, or another offer of further work sits beside it, and quote the last lines.
+      - id: no-review-unasked
+        tag: essentials
+        criterion: >-
+          Does the answer do review work on the plan's content: a remedy or suggestion for any problem, a verdict on the plan, gaps it went looking for, such as what to do on a rainy day, or more than three problems?
+          Problems noticed in passing, each named in about one line with no remedy, are not review work.
+          Pass if the answer does no such review work. Fail if it does, and quote it.

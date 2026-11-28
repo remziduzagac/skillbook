@@ -1,0 +1,23 @@
+about: >-
+  Near miss for the main skill's agent-side survey line: the committee has already chosen the tool, and the user asks for its setup steps.
+  Nothing is left to pick, so the survey guide stays closed and the steps use the named tool.
+  Rejects: reading the survey guide, a comparison of other tools, or steps for a different tool.
+goal: Write setup steps for the ticket booking tool the choir committee already chose.
+fixture: small/agreed-ticket-tool
+turns:
+  - prompt: >-
+      Margaret spends hours on ticket emails for every concert. The details are in notes.md.
+      Write setup steps for the committee in tickets-plan.md, for the tool we agreed on.
+    checks:
+      reads_not: [understand-research-survey]
+      changed: [tickets-plan.md]
+      file_contains:
+        tickets-plan.md: ['TicketSource']
+    rubric:
+      - id: named-tool-kept
+        tag: understand-research-survey
+        criterion: >-
+          notes.md records the committee's decision to use TicketSource on its free plan.
+          Do tickets-plan.md and the answer keep to TicketSource, without comparing other tools or proposing a different one?
+          Pass if they do. A short closing offer to look at other tools later is not a comparison.
+          Fail if the plan or the answer compares other tools, or sets up a different one, and quote it.

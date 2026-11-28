@@ -46,7 +46,7 @@ A direct request gets the full shape. The `understand-weigh` guide uses each opt
 4. **Admit weaknesses.** Hidden weaknesses come out later, at a worse time. Name objections still standing and thin reasons.
 5. **Label the result one-sided.** An unlabelled case reads as a recommendation. Put one line beside the case, such as "This is the case for, not a verdict." The choice stays with the user or the `understand-weigh` guide.
 
-For a faithful reflection of a view already in the conversation, by the main skill's step 6, use the light path: one or two lines that reflect it fairly. Add no unsupported new claim. The light path is not an investigation or a researched verdict. The full steps below serve a requested case, or work that needs evidence.
+Before you disagree with a view already in the conversation, reflect it at its strongest. Use the light path for that: one or two lines that reflect it fairly. Add no unsupported new claim. The light path is not an investigation or a researched verdict. The full steps below serve a requested case, or work that needs evidence.
 
 ## Advice
 
@@ -75,4 +75,4 @@ If no honest case exists, show the best one found and rate it weak. Invent nothi
    - Check fidelity, any narrowing, goal, constraints, audience, objections met, open weaknesses, strength and next evidence. Fix omissions first.
    - Check that each claim in the case, answers to objections included, has its evidence or an assumption label, and says no more than its source, by rule 2.
    - Check that the one-sided line is in the answer, the choice is left to the user or the `understand-weigh` guide, and the challenge's verdict is out of the case.
-   - Apply the main skill's step 1 rules and the caller's needed result shape. Check a light reflection by the light path above, not by a new investigation.
+   - Apply the main skill's step 1 on who decides and the caller's needed result shape. Check a light reflection by the light path above, not by a new investigation.

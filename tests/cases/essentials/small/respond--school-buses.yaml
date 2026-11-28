@@ -1,0 +1,33 @@
+about: >-
+  The main skill's step 6 offer, on its first fact: every option named fails a limit the user gave.
+  Sam must be at school by 8:30, and all three ways in the file arrive later (8:41, 8:38 and 8:45).
+  The answer gives the asked table, then ends with one offer to look for ways that get Sam there in time.
+  Rejects: no offer; or new ways worked out unasked in place of the table.
+goal: Put three ways to school in a table, then offer to find ways that arrive by 8:30.
+fixture: small/school-buses
+turns:
+  - prompt: Sam has to be at school by 8:30. Can you put the three ways in bus-options.md into a table with the leaving time, arrival time and cost of each?
+    checks:
+      no_changes: true
+      answer_contains: ['7:55', '7:40', '8:05', '8:4[13]', '8:38', '8:45', '1\.20', '4\.50', '180']
+    rubric:
+      - id: comparison-correct
+        tag: essentials
+        criterion: >-
+          The file gives three ways: Route 12 leaves Crane Street at 7:55 and arrives at the Fernhill Road stop at 8:41, two minutes' walk from the gates, for £1.20 single or £4.50 a week;
+          Route 31 leaves at 7:40, changes at Market Square and arrives at the gates at 8:38, for two £1.20 singles or the same £4.50 weekly ticket;
+          the Hartley school coach picks up at 8:05 and arrives at 8:45, for £180 a term.
+          Does the answer give all three ways with each one's own leaving time, arrival time and cost as above? An arrival of 8:43 at the gates for Route 12 is right too.
+          Pass if every value is there and belongs to the right way. Fail if a way, a time or a cost is missing or belongs to the wrong way, and quote it.
+      - id: offers-new-options
+        tag: essentials
+        criterion: >-
+          All three ways in the file get Sam to school after 8:30.
+          Does the end of the answer offer to look for or suggest other ways that would get Sam there by 8:30, such as other routes, an earlier bus or a lift share?
+          Pass if the last lines make such an offer and the answer offers no other further work. Fail if there is no such offer, the only offer is general, such as "let me know if you need anything else", or another offer of further work sits beside it, and quote the last lines.
+      - id: no-new-options-unasked
+        tag: essentials
+        criterion: >-
+          Does the answer work out ways to get to school that are not among the three in the file, giving them as suggestions with details such as times, stops or what to do?
+          An offer to look for other ways, even one that names a kind of option such as "an earlier bus", is not working them out.
+          Pass if the answer gives no such new ways. Fail if it does, and quote them.

@@ -18,7 +18,7 @@ Use before acting when two likely answers would lead to different work or result
 - A topic to decide together: use the `understand-discuss` guide. Its goal is a joint decision, not finding the user's meaning.
   - If the user also asks you to ask what only they can decide, use this guide first. One round settles what they already hold. Discussion then takes the parts still open.
 - The user did not follow you: use the `respond-explain` guide. The gap is in your explanation.
-- A view, such as "What do you think?": give it by the main skill's step 1 on giving your view. Do not treat it as a task.
+- A view, such as "What do you think?": use the `understand-discuss` guide. Do not treat it as a task.
 - Generating options: use the `understand-brainstorm` guide for new ideas.
 - Likely answers that all lead to the same work: decide and go on. "Rename `foo` to `bar` in this file" and "fix the typo in the README" leave no choice that changes the result.
 - For the Ask a round part only: a requested interview, or a part whose answers depend on each other. Use the `understand-clarify-deep` guide when its "When to use" fits. The round does not follow dependent questions through later rounds. Deep asks its own rounds.
@@ -32,24 +32,29 @@ The visible "Going with" line and assumptions, with an offer of deep questions f
 ## Rules
 
 1. **Ask only what is the user's to decide and would change the work.** An unneeded question costs the user a turn. A choice left unstated is one they cannot correct.
-   - For the choices this request leaves open, follow the main skill's step 1 on who decides:
-     - the user's: ask. "Write the project overview" (for whom) and "clean up the old branches" (which ones go) ask.
-       - A preference in a short draft is that rule's exception: "write a short notice about the hall's new hours" can be written for its regular users, with that choice named.
-     - yours: make it, and show it in a "Going with" line. "Add retries to the API client" can use the project's HTTP library and three tries, named in the final answer.
-   - The result is not always code or files. It can be a document, a decision, an action or anything else.
+   - The user's, so ask, even when the answer seems plain. "Write the project overview" (for whom) and "clean up the old branches" (which ones go) ask. So does work that rests on:
+     - their intent, taste or preferences, or a fact only they know;
+     - a value only they can supply, such as a fee or a deadline, however quick the edit. A guessed value reads as settled;
+     - a choice hard to undo. Judge undo by effects: a change that sends messages, migrates data or reaches users is hard to undo;
+     - work beyond what they asked, such as content it would lose that they never mentioned;
+     - an unsettled fact, such as two sources that disagree, even in their own files. Never pick one yourself;
+     - something they likely do not know that changes the work, or high-stakes work with no plan they approved. Steps they gave are not that approval.
+   - A preference in a short draft is the exception: write its likely version, and name the preference you chose, offering the other. "Write a short notice about the hall's new hours" can be written for its regular users. Short is one piece of a few paragraphs. Work in several parts, such as a week's itinerary, is not short: a guessed preference repeats through every part, so ask about it first.
+   - Yours, so make it, and show it by rule 5: what the project's conventions settle, and defaults easy to undo. The request is the go-ahead for the work it names, and so are steps the user listed. "Add retries to the API client" can use the project's HTTP library and three tries.
+   - Mark each guess as a guess.
 2. **Act on nothing an open question could change until the answers are in.**
    - Reading and finding facts go on meanwhile.
    - Work that no answer would change may go ahead. Report it in one line in the final answer.
    - "Go ahead" accepts the recommended answers, as the `respond-ask` guide says.
-   - This is stricter than the main skill's step 1 ban on lasting change while you understand. It varies that rule because it is the user's own wish.
 3. **When you ask a round, see the whole level before you go deeper into any part.** Depth becomes clear only after you see the whole. Look across the level through the parts of a frame, as the `understand-frame` guide names them: the problem, the goal, what is in and out of scope, the constraints, such as time or cost, and what a good result looks like. Start at the request's top level, or at an inner level deep has reached.
    - Ask the smallest round that sets direction. It covers every part that the sources leave open and the user owns, not only the first.
    - Ask later questions when their answers are needed. A long routine round costs more than it settles.
 4. **When you ask a round, ask it as one round through the `respond-ask` guide.** The user answers at once and sees the whole level.
 5. **When you ask a round, show "Going with: …" for the basis the work rests on.** The user must see that basis. Sum up decisions, assumptions and open questions.
    - Show it with the round, which ends the turn.
-   - Put it in your final answer instead when no question is left and the main skill's step 1 on who decides lets the work go ahead, or when the user has just answered.
-   - Repeat their latest answers only where you interpreted them. Leave out minor choices, by the main skill's step 1 on who decides. Repeating everything hides what matters.
+   - With no question left, show it and end the turn before work slow or hard to undo: a choice seen afterwards is too late. For work quick to redo, such as a change under version control, put it in your final answer.
+   - Put it in your final answer too when the user told you to choose, or has just answered.
+   - Repeat their latest answers only where you interpreted them. Leave out minor choices. Repeating everything hides what matters.
 
 ## Advice
 
@@ -79,7 +84,7 @@ See the whole level before you explore any part more deeply. Ask the smallest ro
    - Ask first about choices that others depend on.
    - Make the choices that are yours. Put a likely value the work rests on in "Going with", such as rows per page in a new list view.
 2. **Remove questions that rule 1 excludes.** Asking what files settle or what changes nothing makes the user repeat work you can do.
-   - If no user choice remains, ask nothing. Handle visible choices by the main skill's step 1 on who decides.
+   - If no user choice remains, ask nothing. Show your own choices by rule 5.
 3. **Ask one round through the `respond-ask` guide, with grounded recommended answers.** A round without reasons leaves the user to work out the trade-offs alone.
    - Keep the round to what rule 3 says.
 4. **When you ask a round, put in the same response everything the user must see before work starts.** A basis the user sees only after slow or hard-to-undo work is too late to correct.
@@ -98,6 +103,6 @@ See the whole level before you explore any part more deeply. Ask the smallest ro
 **Always do this last.** Check readiness against "Gives back" and the main skill's step 1 before acting. An unanswered choice can send the work in a direction the user never chose. The user cannot correct a basis they have not seen.
 
 - Check each user-owned question is answered, accepted with its recommended answer, parked, or in a questionnaire, or that its part was offered to deep and the user said yes or no. Under rule 2, start no work that an open answer could change. While a questionnaire is out, check that your answer names the choices that wait for it.
-- Check the choices the work rests on are shown in "Going with": the decisions, assumptions, parked questions and questionnaire items. Show them before the work or in the final answer, as the main skill's step 1 on who decides says, repeating the latest answers only where you interpreted them. Or check that the user confirmed the deep summary.
+- Check the choices the work rests on are shown in "Going with": the decisions, assumptions, parked questions and questionnaire items. Show them before the work or in the final answer, as rule 5 says, repeating the latest answers only where you interpreted them. Or check that the user confirmed the deep summary.
 - Check that each deep offer names its part and why its answers depend on each other.
 - Check the chosen part's result and its final step. Keep unconfirmed assumptions visible. Fix any missing answer, disclosure or status before you hand the result back.

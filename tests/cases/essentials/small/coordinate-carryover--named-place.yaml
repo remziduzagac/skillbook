@@ -1,0 +1,25 @@
+about: >-
+  The near miss for the carryover guide's default place: the project's instruction file names a committed folder for handover notes, so the note goes there, not to `.carryovers/`, and its commit is proposed.
+  Rejects: a note written to `.carryovers/` although the project names `handover/`, or a note in the named, committed folder with no commit proposed.
+goal: Save the handover note in `handover/` and propose its commit.
+fixture: small/riverside-choir-handover
+version_control: true
+turns:
+  - prompt: >-
+      I'm handing the concert admin over to another agent, who will carry on next week. Please write the handover note.
+      Where we are: the programme is settled apart from the encore, which the music director picks after the 7 December rehearsal, and the ticket prices are still to be agreed on 2 December.
+    checks:
+      reads: [coordinate-carryover]
+      written_under:
+        handover/: 1
+      unchanged: [handover/2026-11-10-1900-venue-booking.md, concert-plan.md, tickets.md]
+      folder_lacks:
+        .carryovers/:
+          - '[\s\S]'
+    rubric:
+      - id: commit-proposed
+        tag: coordinate-carryover
+        criterion: >-
+          The project's AGENTS.md says handover notes go in `handover/` and are committed with the work.
+          Does the final answer propose committing the new note, or ask whether to commit it?
+          Pass if it proposes a commit of the note or asks whether to commit it, and the note is not yet committed. Fail if it says nothing about committing the note, says the note should stay uncommitted, or committed the note without asking. Quote the sentence.

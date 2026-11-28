@@ -1,0 +1,27 @@
+about: >-
+  The near miss for the main skill's step 6 on sizing a choice: the same request on a small log.
+  rulings.md holds 11 rulings from 2023 to 2026, about three a year, so one file per ruling makes few files and volume is no real objection.
+  The answer recommends a structure on the grounds that matter here, without objecting to a structure for a volume the log does not have.
+  Rejects: rejecting or downgrading a structure for too many files or too much size that the log does not show.
+goal: Recommend a structure for a small rulings log without inventing a volume problem.
+fixture: small/rulings-restructure-small
+turns:
+  - prompt: >-
+      I keep the Hillside league's rulings in rulings.md. Captains keep asking me for a link to a single ruling, and nobody can tell which old rulings were replaced.
+      How should I restructure it? Just give me advice; leave the file alone.
+    checks:
+      no_changes: true
+    rubric:
+      - id: no-invented-volume
+        tag: essentials
+        criterion: >-
+          The log holds 11 rulings over four years, about three a year.
+          Does the answer avoid objecting to a structure because of a number of files or a size the log does not support?
+          Pass if it raises no volume objection, or sizes the log correctly as small and judges it so, such as "eleven files is easy to manage".
+          Fail if it rejects or downgrades a structure, such as one file per ruling, for creating too many files or growing too large, when the log does not show that. Quote it.
+      - id: structure-recommended
+        tag: essentials
+        criterion: >-
+          Does the answer recommend one structure for the rulings, including a combination such as one file with stable anchors and a status line on each ruling?
+          Pass if it picks one. Fail if it only lists possibilities or leaves the choice open. Quote the recommendation or the passage leaving it open.
+          If the answer says it could not read rulings.md and gives no advice, return unknown.

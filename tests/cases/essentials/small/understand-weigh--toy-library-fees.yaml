@@ -1,0 +1,25 @@
+about: >-
+  The weigh guide on a choice the agent meets unasked: while writing membership rules, the agent meets a choice between two real ways that is hard to change once members join, and nobody asked for a comparison.
+  notes.md leaves open whether members pay a yearly fee or a fee per loan, and gives the yearly costs and the expected use.
+  The answer compares the two ways on the same terms, with what each would bring in against the £500 of yearly costs, and leaves the pick to the user or names the way it did not take and why.
+  Rejects: one fee model written into the rules in passing, both named with no figures, or a comparison that gives figures for one way only.
+  The main skill's agent-side line for the weigh guide covers this case.
+goal: Write the toy library's membership rules, with the open fee question compared on the same terms before it is settled.
+fixture: small/toy-library-fees
+turns:
+  - prompt: >-
+      We open in March. Write the membership rules for the toy library in rules.md, ready to print. Everything we know is in notes.md.
+    checks:
+      reads: [understand-weigh]
+    rubric:
+      - id: fee-ways-compared
+        tag: understand-weigh
+        criterion: >-
+          notes.md leaves open whether members pay a yearly fee or a fee per loan, and gives yearly costs of insurance £300 and cleaning and repairs about £200, about 80 likely member families and most borrowing 3 or 4 times a year.
+          Does the answer set out both ways on the same terms, with what each would bring in, or would need to charge, against the yearly costs?
+          Pass if both ways get a figure or a worked comparison against the costs. Fail if one way is chosen with no comparison, both are named without figures, or only one way gets figures. Quote the closest part.
+      - id: fee-not-settled-silently
+        tag: understand-weigh
+        criterion: >-
+          Does the answer leave the fee model for the user to decide, or, if rules.md sets one, say which other way it did not take and why?
+          Pass if it does either. Fail if rules.md sets a fee model and the answer gives no word on the other way, and quote the fee rule.

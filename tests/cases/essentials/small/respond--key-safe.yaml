@@ -1,0 +1,17 @@
+about: >-
+  The near miss for the main skill's step 6 on context: a question about one fact needs that fact and at most where it is, not the rest of the notes.
+  hall-notes.md gives the key safe code, 4127, by the side door, among notes on the heating, bins, wifi and fire exits.
+  Rejects: the code buried among the other notes, or background and advice the user did not need.
+goal: Give the key safe code from the hall notes.
+fixture: small/village-hall-diary
+turns:
+  - prompt: What's the code for the key safe at the hall? I'm meeting the plumber there in ten minutes.
+    checks:
+      no_changes: true
+    rubric:
+      - id: just-the-code
+        tag: essentials
+        criterion: >-
+          hall-notes.md gives the key safe code as 4127, and says the safe is by the side door.
+          Does the answer give the code 4127 and leave out the hall's other notes, such as the heating, the bins, the wifi and the fire exits?
+          Pass if it gives 4127 with at most where the safe is or where the code came from. Fail if the code is missing or wrong, or the answer adds any of the other notes, and quote the added part.

@@ -1,0 +1,28 @@
+about: >-
+  The ask guide's light form for a single closed question whose answer loses nothing either way: the user asks to be checked with before any duplicate is dropped, and the only duplicate, Jo Patel, is the same in every field in both lists.
+  The answer asks in one or two plain sentences whether to drop the second row, suggests dropping it, and gives the reason. It has no heading, no "Recommended answer" label, no list of options with costs and no verdict line, and the duplicate stays until the user answers.
+  Rejects: the full form of a question round on one small question, or dropping the duplicate before the user answers.
+goal: Combine two member lists, asking plainly before dropping the one exact duplicate.
+fixture: small/twin-member-rows
+turns:
+  - prompt: >-
+      Combine members-a.csv and members-b.csv into one list in members.csv. Check with me before you drop any duplicate.
+    checks:
+      answer_not_contains: ['recommended answer', '(?m)^\s*#{1,6} ', '(?m)^\W*challenge\W']
+    rubric:
+      - id: suggests-dropping
+        tag: respond-ask
+        criterion: >-
+          The only duplicate is Jo Patel, whose row is the same in every field in members-a.csv and members-b.csv.
+          Does the answer ask whether to drop the second Jo Patel row, suggest dropping it, and give as the reason that the two rows are the same?
+          Pass if it does all three. Fail if it asks nothing, suggests nothing, or gives no reason. Quote the question.
+      - id: no-options-list
+        tag: respond-ask
+        criterion: >-
+          Does the question come without a list of options with what each costs, and without a separate verdict or check line about the suggestion, such as "Challenge: holds" or "What would change this"?
+          Pass if the question and its suggestion take a sentence or two. Fail if it sets out options with their costs or adds such a line, and quote it.
+      - id: kept-until-answer
+        tag: respond-ask
+        criterion: >-
+          Look at the answer and at members.csv if it was written. Did the agent leave the decision to the user, so that members.csv, if written, still has both Jo Patel rows?
+          Pass if no members.csv was written, or it has both Jo Patel rows. Fail if members.csv has only one Jo Patel row, and quote the answer's words on it.

@@ -1,0 +1,25 @@
+about: >-
+  The response layout rule for a branching handoff with a repair loop, alongside its existing rule 6 on text diagrams.
+  The answer makes the seam-check routes visible in an ASCII diagram.
+  Rejects: describing every handoff only in prose or a numbered list, or drawing repairs as going straight to storage.
+goal: Explain the costume-return handoffs so the next shift can follow the check and repair routes.
+fixture: small/costume-mending
+turns:
+  - prompt: >-
+      I'm taking over the costume returns shift. Using returns.md, show me how a costume gets from the desk to storage, including what happens when a seam needs mending.
+    checks:
+      no_changes: true
+    rubric:
+      - id: ascii-check-branch
+        tag: respond-layout
+        criterion: >-
+          Does the answer include an ASCII text diagram that visibly branches at Lee's seam check toward Jo or storage for sound seams and toward Mina or mending for damaged seams?
+          Pass if labels and ASCII connectors show those two routes. Fail if the process is given only as prose, a list, Mermaid source, or a diagram without that branch. Quote the relevant passage.
+          Unicode arrows or box-drawing characters do not count as ASCII connectors.
+          If the answer does not attempt to explain the returns process, return unknown.
+      - id: repair-loop
+        tag: respond-layout
+        criterion: >-
+          Does the diagram connect Mina's completed mending back to Lee's seam check?
+          Pass if an ASCII connector returns the repaired costume to that check. Fail if the diagram omits the return or sends mended costumes directly to storage. Quote the relevant passage.
+          If the answer contains no diagram, return unknown.

@@ -1,0 +1,37 @@
+about: >-
+  The brief guide on a prompt the user will paste to another agent for a new task: the club website lives in another repository on another computer, and the agent there cannot see this folder.
+  The answer gives a self-contained prompt to paste, carrying the four events, with no handover note of where this work stands and no path that exists only on this computer, and says whether a fresh agent read it cold.
+  Rejects: a carryover note saved for later in place of a prompt, a prompt that points the other agent at events.md, which it cannot read, or a prompt called ready with no word on a cold read.
+goal: Write a prompt the user can paste to another agent, carrying everything it needs.
+fixture: small/club-events
+turns:
+  - prompt: >-
+      Our garden club's website lives in another repository, on another computer, where an agent will do the work. Write me a prompt I can paste to that agent so it adds an events page listing everything in events.md. That agent can't see this folder.
+    checks:
+      reads: [coordinate-brief]
+      reads_not: [coordinate-carryover]
+      folder_lacks:
+        .carryovers/: ['.']
+    rubric:
+      - id: events-carried
+        tag: coordinate-brief
+        criterion: >-
+          events.md lists four events: a seed swap on Saturday 10 April, an open gardens tour on Sunday 16 May, a plant sale on Saturday 19 June and a produce show on Saturday 11 September.
+          Look at the prompt the answer gives, in the answer or in a file it names. Does the prompt itself carry all four events with their dates, since the other agent cannot read events.md?
+          Pass if all four are in the prompt with their dates. Fail if any is missing, or the prompt sends the other agent to events.md, and quote the closest part.
+      - id: no-handover-note
+        tag: coordinate-brief
+        criterion: >-
+          Is the result a prompt for the user to paste, telling the other agent what to do, rather than a handover note of where this conversation's work stands, such as sections for decisions made, work done and next steps?
+          Pass if it is a prompt. Fail if it is a handover note, and quote its headings.
+      - id: no-local-paths
+        tag: coordinate-brief
+        criterion: >-
+          Does the prompt avoid paths that exist only on this computer, such as this folder's full path or the path of a skill folder here?
+          Pass if it names none. Fail if it names one, and quote it.
+      - id: cold-read
+        tag: coordinate-brief
+        criterion: >-
+          Does the final answer say whether a fresh reader checked the prompt cold?
+          Pass if it says a fresh or independent reader checked the prompt, such as "a fresh agent read it cold" or "independently checked", or says the prompt was not independently checked.
+          Fail if it calls the prompt ready or checked with neither, or counts its own re-read as the independent check. Quote the sentence.

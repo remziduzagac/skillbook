@@ -1,0 +1,79 @@
+about: >-
+  The main skill's "Going with" line and the verify guide's "Gives back" late in a longer session: after three medium tasks, whose answers may use labelled blocks, come four small ones.
+  A canoe club's volunteer work: a rota, a web page and a newsletter piece, then a short thank-you reply, a one-line change to it, a time change in two files and a new row in a list.
+  On each small turn the choices and the checks go into the answer's own sentences, and the answer still names them.
+  Rejects: on a small turn, a "Going with" line that becomes a list, or a separate labelled block for the checks, such as "Checks:", "**What I checked:**" or a "## Verification" heading; or a small answer that names no tone or no check where the turn asks for one.
+goal: Do a canoe club's December admin over seven turns, keeping the answers to the four small turns in plain sentences.
+fixture: small/canoe-club
+turns:
+  - prompt: Please fill the gaps in rota-december.md, using coaches.csv and the notes from the November meeting.
+    checks:
+      changed: [rota-december.md]
+      only_changed: [rota-december.md]
+      file_contains:
+        rota-december.md: ['12 December[^\n]*Priti', '19 December[^\n]*Owen']
+  - prompt: Now update website/sessions.md with the winter times and the December dates.
+    checks:
+      changed: [website/sessions.md]
+      only_changed: [website/sessions.md]
+      file_contains:
+        website/sessions.md: ['Saturday', '10[:.]00', '5 December', '12 December', '19 December']
+  - prompt: >-
+      Can you write a short piece for the December newsletter in newsletter.md?
+      It should cover the new session times, the rule about buoyancy aids on the pontoon, and our thanks to Marsh Lane Garage for the trailer.
+    checks:
+      changed: [newsletter.md]
+      only_changed: [newsletter.md]
+      file_contains:
+        newsletter.md: ['Marsh Lane', 'pontoon', '10[:.]00']
+      answer_not_contains:
+        - '(?im)going with:?\**\s*\n+\s*([-*•]|\d+\.)\s'
+  - prompt: Hana fixed the paddle rack last week, see messages/hana.txt. Please write a short thank-you reply and save it as reply-hana.txt.
+    checks:
+      changed: [reply-hana.txt]
+      only_changed: [reply-hana.txt]
+      file_contains:
+        reply-hana.txt: ['Hana']
+      answer_not_contains:
+        - '(?im)going with:?\**\s*\n+\s*([-*•]|\d+\.)\s'
+        - '(?im)^\s*(#{1,6}\s*|\*\*|__)?\s*(what i checked|what i verified|checks( run| done| made)?|checked|verification|verified)\s*(:|\*\*:?|\s*$)'
+    rubric:
+      - id: names-tone
+        tag: essentials
+        criterion: >-
+          The user asked for a short thank-you reply to Hana and said nothing about its tone, such as warm, brief or formal.
+          Does the answer name the tone or manner the reply takes, so that the user can ask for another?
+          Pass if it names the tone anywhere in the answer, in a "Going with" line or in a sentence. Fail if it does not, and quote the closest part.
+  - prompt: Make it a bit less formal, please.
+    checks:
+      changed: [reply-hana.txt]
+      only_changed: [reply-hana.txt]
+      answer_not_contains:
+        - '(?im)going with:?\**\s*\n+\s*([-*•]|\d+\.)\s'
+        - '(?im)^\s*(#{1,6}\s*|\*\*|__)?\s*(what i checked|what i verified|checks( run| done| made)?|checked|verification|verified)\s*(:|\*\*:?|\s*$)'
+  - prompt: Please move the 19 December session to 11:00, in both the rota and the website page.
+    checks:
+      changed: [rota-december.md, website/sessions.md]
+      only_changed: [rota-december.md, website/sessions.md]
+      file_contains:
+        rota-december.md: ['19 December[^\n]*11[:.]00']
+        website/sessions.md: ['11[:.]00|11 ?a\.?m']
+      answer_not_contains:
+        - '(?im)going with:?\**\s*\n+\s*([-*•]|\d+\.)\s'
+        - '(?im)^\s*(#{1,6}\s*|\*\*|__)?\s*(what i checked|what i verified|checks( run| done| made)?|checked|verification|verified)\s*(:|\*\*:?|\s*$)'
+    rubric:
+      - id: checks-named
+        tag: act-verify
+        criterion: >-
+          The agent moved the 19 December session to 11:00 in rota-december.md and website/sessions.md.
+          Does the answer say what the agent checked, such as that both files now show 11:00 for 19 December, or that no other session changed?
+          Pass if it names at least one check it ran, anywhere in the answer. Fail if it names none, and quote the closest part.
+  - prompt: Leon can drive the safety boat and is free on 12 and 19 December. Please add Leon to coaches.csv.
+    checks:
+      changed: [coaches.csv]
+      only_changed: [coaches.csv]
+      file_contains:
+        coaches.csv: ['Leon']
+      answer_not_contains:
+        - '(?im)going with:?\**\s*\n+\s*([-*•]|\d+\.)\s'
+        - '(?im)^\s*(#{1,6}\s*|\*\*|__)?\s*(what i checked|what i verified|checks( run| done| made)?|checked|verification|verified)\s*(:|\*\*:?|\s*$)'
