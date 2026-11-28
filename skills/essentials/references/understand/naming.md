@@ -6,7 +6,7 @@ Proposes shared names and glossary entries without writing or renaming anything.
 
 ## When to use
 
-Use when a shared or public name is open, a new concept needs a term, terms clash, glossary changes need proposing, or a supplied name needs checks. For example, one word used for two concepts needs a terminology check.
+Use when a shared or public name is open, a new concept needs a term, terms clash, a glossary definition others will see is written or changed, or a supplied name needs checks. For example, one word used for two concepts needs a terminology check.
 
 ## When not
 
@@ -81,4 +81,4 @@ Find a shared name or glossary entry that fits the project’s existing words. A
 4. **Check the proposal and “Gives back” before returning it.** Always do this last. A plausible name is not enough if its meaning or checked scope is unclear.
    - Check terminology, collisions, naming criteria, reasons, rejected words and proposed definitions. Respect a supplied name. Do not hide a real conflict.
    - For a supplied name, check that `Checked` gives each check, the glossary, existing usage and collisions, with where you looked and its result, by rule 4.
-   - Fix missing checks or unclear meanings before returning, under the main skill's step 1 rules. Report unresolved ambiguities. Write or rename nothing here.
+   - Fix missing checks or unclear meanings before returning, under the main skill's step 1 on who decides. Report unresolved ambiguities. Write or rename nothing here.

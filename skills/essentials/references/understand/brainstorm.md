@@ -54,4 +54,4 @@ Generate options that differ in kind for one question. Listing before judging ke
    - Use the main skill's step 1 on who decides for visible choices. Return a need for a whole design, or for more work on the options, to whoever asked for them. Do not call that caller yourself: it is still working and acts on what you return.
 5. **Check the options and “Gives back” before returning.** Always do this last. A list of renamed duplicates or an unrequested winner does not meet the request.
    - Check distinctness, earlier proposals, factual gaps and side topics. Include developed and open or parked options, with any requested decision.
-   - Fix what falls short, follow the main skill's step 1 rules and keep lasting records with their owner. Start no unrequested choice round.
+   - Fix what falls short, follow the main skill's step 1 on who decides and keep lasting records with their owner. Start no unrequested choice round.

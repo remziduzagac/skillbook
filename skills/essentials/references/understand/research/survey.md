@@ -6,7 +6,7 @@ Finds existing candidates and compares them on common terms, without taking over
 
 ## When to use
 
-Use when the user needs to know what already exists on a subject, compared on the same terms, such as existing tools, papers or alternatives. Read it whenever you are asked which options of some kind exist, or which ones a set of notes or pages covers, and how they compare, even when every option is in the user's own files.
+Use when the user needs to know what already exists on a subject, compared on the same terms, such as existing tools, papers or alternatives. Read it whenever you are asked which options of some kind exist, or which ones a set of notes or pages covers, and how they compare, even when every option is in the user's own files. Read it too before you pick a tool, service or supplier that nobody named and that will stay in use: a pick from memory misses options you do not know of.
 
 ## When not
 

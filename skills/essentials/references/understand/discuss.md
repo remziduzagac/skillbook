@@ -6,14 +6,13 @@ Works through a topic with the user so each item is decided, parked or handed on
 
 ## When to use
 
-Use when the user wants to work through several open parts of a topic, plan, design or proposal. A brainstorm with several questions is one example.
+Use when the user wants to work through several open parts of a topic, plan, design or proposal. A brainstorm with several questions is one example. Use it too when the user asks for your view, such as "What do you think of moving the market to Sundays?", by rule 8.
 
 ## When not
 
 - One question: use the guide or skill for that question. Discussion manages several open parts.
 - Unclear intent: use the `understand-clarify` guide to find what the user means.
 - A request to ask what only the user can decide, even across several parts, such as "we're setting up online orders for the shop; what do you need to know from us?": use the `understand-clarify` guide first. Its one round covers every part at once. Discuss the parts still open after it.
-- A requested view: follow the main skill's step 1 on giving your view. An opinion is not permission to do the work.
 - The user did not follow you: use the `respond-explain` guide to explain your earlier point.
 - Applying decisions or keeping changes in the project: return that work to the main task. Discussion makes no lasting changes.
 
@@ -36,6 +35,8 @@ What was decided, set aside or passed to another task, with reasons. Include sid
    - Give each parked item with why, and what would reopen it.
    - Give the next step.
    - If the user has not asked for a record, offer one through the `respond-ask` guide, and end the turn.
+   - With many decisions, group them under a few short headings, one line each. A long list read top to bottom hides what matters.
+8. **Give your view when the user asks for it, and change nothing in the work.** A change would decide for them. Look into it as far as the view needs. A view on one thing needs no item list: give it with its reasons.
 
 ## Advice
 
@@ -49,7 +50,7 @@ What was decided, set aside or passed to another task, with reasons. Include sid
 
 Work through the topic with the user until each item is decided, parked or handed on. Keep the whole visible while handling one item at a time, so later choices do not quietly undo earlier ones. **Show the whole, settle and close each item, then return the agreed summary and next steps.**
 
-Return the main skill's step 1 result, adding:
+Return this result:
 
 ```text
 Decided:      each item and why, or in the "Reason not given" line
@@ -72,14 +73,14 @@ Keep no lasting record while you discuss. A record the user asks for is the main
    - Update the list when an answer adds, merges or splits items. Show the change in the returned list.
    - Keep your reason when you disagree. The user still decides.
 4. **Place side topics by rule 5, keep the current item visible, and return to the item.** Following every tangent loses the thread. Ignoring them can lose useful decisions.
-5. **Keep independent analysis separate from lasting work under the main skill's step 1.** An analysis result does not authorize changing the project.
+5. **Keep independent analysis separate from lasting work.** An analysis result does not authorize changing the project.
    - Hand long analysis that needs no user decision to another agent through the `coordinate-delegate` guide, so the discussion goes on.
    - Hand lasting work and records back to the main task. Discussion changes nothing itself.
 6. **Return a requested action to the work-owning caller.** Agreement about an item alone is not permission to act on it.
-   - Return even an action requested midway. The caller follows the main skill's step 2 on showing the plan and the `act-guardrails` guide. Resume discussion from its result.
+   - Return even an action requested midway. The caller follows the `devise-plan` guide's rule 8 on showing the plan and the `act-guardrails` guide. Resume discussion from its result.
 7. **Offer recording through the `respond-ask` guide when decisions risk being lost, and end the turn with the offer.** A long discussion can lose decisions at compaction even when they seemed settled.
    - For a completed topic, give the full closing summary in your answer, by rule 7.
 8. **Check each turn and “Gives back” before returning it.** Always do this last. The user needs a clear current question or an accurate closing summary, not empty fields.
    - For an item turn, check a useful agreed line, one item, actual open questions, grounded recommendations and remaining items. Follow a request to see more at once, by rule 2.
    - For a completed topic, check that the full closing summary is in your answer, even when it is also saved: decisions with reasons, the "Reason not given" line, parked items with what would reopen them, and the next step. Check that every item is closed and every side topic placed. Invent no extra item, question or recommendation.
-   - Fix omissions before returning, under the main skill's step 1 rules. Make no lasting change, and end the closing turn as rule 7 requires.
+   - Fix omissions before returning, under the main skill's step 1 on who decides. Make no lasting change, and end the closing turn as rule 7 requires.

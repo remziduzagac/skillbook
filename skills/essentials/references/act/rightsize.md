@@ -75,7 +75,7 @@ The output or work plan fitted to its reader, with the point first. For reworked
     - outside sources, for outside facts.
     - Mark an unfound answer as a gap only after searching the project files, and outside sources for outside facts. A gap marked too early sends the user to find what you could have found.
 14. **When you fill, check each addition is true, and give its source.** Do not add what the reader would not ask for. Filling must not become padding.
-    - Use the `act-verify` guide for project facts, such as install steps tried or read in the current build file. Use a current, authoritative source for outside facts, under the main skill's step 5 (get evidence before making a claim).
+    - Use the `act-verify` guide for project facts, such as install steps tried or read in the current build file. Use a current, authoritative source for outside facts, by the `act-verify` guide (get evidence before making a claim).
     - Use a source only if it is current and authoritative for the addition. An outdated wiki page, or a comment the code contradicts, proves nothing.
     - Give each source in the list: file and line, command or page showing it.
 15. **When you fill, put every gap in the list, with what would settle it.** The user may know the answer, and the proposal is where they can give it. Report the gaps that remain after applying.
@@ -84,7 +84,7 @@ The output or work plan fitted to its reader, with the point first. For reworked
 
 - Common extras:
   - the question restated;
-  - a preamble or a closing offer;
+  - a preamble, or a closing offer the main skill's step 6 does not call for;
   - hedges on what was verified;
   - how the result was reached, when only the result matters;
   - what the reader already has;
@@ -137,7 +137,7 @@ Fit what you return, and existing material you are asked to rework, to its reade
 
 ### Final check
 
-**Always do this last.** Check the result against “Gives back” and rules 1 to 15 before writing or returning it. Missing parts cost the reader questions or rework. Extras use attention on every read. Keep this check in thinking, in proportion to what is at stake. Intermediate work, such as a probe, a scratch file or a note for your own next step, gets questions 2 and 5. What another reader receives gets all five.
+**Always do this last.** Check the result against “Gives back” and rules 1 to 15 before writing or returning it. Missing parts cost the reader questions or rework. Extras use attention on every read. Keep this check in thinking, in proportion to what is at stake. Intermediate work, such as a probe, a scribble or a note for your own next step, gets questions 2 and 5. What another reader receives gets all five.
 
 1. Who reads it, and what for?
 2. What could go without losing anything they need? It goes.

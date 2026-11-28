@@ -6,7 +6,7 @@ Investigates why something happens and returns evidence for its cause or an hone
 
 ## When to use
 
-Use when the user asks why something happens and the cause needs investigation. For example, a process may have become slower after a change.
+Use when the user asks why something happens and the cause needs investigation, or asks for a fix of a fault whose cause nobody has shown yet. For example, a process may have become slower after a change.
 
 ## When not
 
@@ -57,7 +57,7 @@ Find what causes the symptom and show the evidence for each link back to its tri
    - Use the `understand-frame` guide only for missing framing, without reopening a settled question.
 2. **Gather evidence for the hypothesis under the `understand-research` guide.** Testing a familiar explanation before inspecting the actual path can miss where the failure starts.
    - For a regression, inspect recent changes first, then the execution path and a reproduction. Compare a working case and inspect inputs and outputs at boundaries.
-   - Keep probes within the main skill's step 1 limit on lasting change and the main skill's step 5 with the `act-guardrails` guide. Make no lasting change.
+   - Keep probes within the main skill's step 5 and the `act-guardrails` guide. Make no lasting change.
    - Before an outside search, strip internal names and details. Sanitizing a query does not grant approval for remaining outward data.
 3. **Test one cause and one variable at a time, by rules 2 and 3.** Stacked changes prevent the caller from knowing which one mattered.
    - Give a testable hypothesis. Reproduce it, observe it through a probe or show that removing the cause removes the symptom before calling it confirmed.
@@ -70,7 +70,7 @@ Find what causes the symptom and show the evidence for each link back to its tri
    - End the turn before dependent investigation. A delegated worker returns this need to its caller.
 6. **Return the investigation after cleanup under rules 5 and 7.** Unresolved or cancelled work can leave the same running probes as a confirmed cause.
    - Use the `act-cleanup` guide when the investigation's lifecycle ends. Preserve caller work and requested evidence; report permitted kept material with where and why.
-   - Give symptom, supported or hypothetical chains, rejected causes with evidence, missing checks and the next owner. Return fixes to the main task. For a direct request, give a next investigation or fix step without applying it.
+   - Give symptom, supported or hypothetical chains, rejected causes with evidence, missing checks and the next owner. Return fixes to the main task, which makes a fix the user asked for. For a request that asks only why, give a next investigation or fix step without applying it.
 7. **Check causal evidence and “Gives back” before returning.** Always do this last. An unsupported link can invalidate the caller's whole explanation.
    - Check the result opens with the symptom, then the cause, by rule 1, with each missing detail marked unknown.
    - Check every causal link has evidence or a hypothesis label. Check rejected causes, unresolved limits, cleanup and next owner.

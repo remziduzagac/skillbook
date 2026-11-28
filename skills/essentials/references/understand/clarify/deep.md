@@ -53,4 +53,4 @@ Settle the choices that materially affect the agreed work, level by level. The a
    - Record only when asked, by rule 2. Offer recording when length risks losing decisions, with the destinations in Advice.
 4. **Check the summary and "Gives back" before affected work.** Always do this last. A finished interview still leaves the user exposed if its basis was never confirmed or shown.
    - Check no unresolved level holds an assumption that would materially change the agreed work. List what remains.
-   - Check the user confirmed the summary, or got it in your final answer after telling you to start. Fix missing statuses or confirmation before you hand it back in the main skill's step 1 result.
+   - Check the user confirmed the summary, or got it in your final answer after telling you to start. Fix missing statuses or confirmation before you hand it back.
