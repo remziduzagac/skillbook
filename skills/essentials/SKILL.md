@@ -1,6 +1,6 @@
 ---
 name: essentials
-description: "Load this at the start of every request, before you act or answer. It holds the rules and steps for all work, and the guides each step can use for understanding a request, deciding how to do it, doing it and answering."
+description: "Load this at the start of every request, before you act or answer. If your harness does not carry skills across turns, load it again for each new message: its rules apply to every turn. It holds the rules and steps for all work, and the guides each step can use for understanding a request, deciding how to do it, doing it and answering."
 ---
 
 # essentials
