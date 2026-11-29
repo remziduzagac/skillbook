@@ -54,7 +54,7 @@ Helps you place, name, design and review skillbook's skills and guides, so each 
     - **numbers:** use "about N" as advice with a reason. Make a number firm only if the rule needs it to work;
     - **step by step:** give detail only where agents are known to fail without it. Say why;
     - **presentation:** make formats, heading levels and widths defaults. Give way to the medium and user preferences.
-6. **Describe what the skill does and when to use it.** Do not overlap a sibling's description.
+6. **Describe what the skill does and when to use it.** Do not overlap a sibling's description. A main skill's description also tells the agent to load it again for each new message if its harness does not carry skills across turns. Such a harness shows only the description after the first message, so an agent that does not load the skill again drops all its rules from then on.
 7. **Check the tests:**
     - **told apart:** test each "when to use" against its "when not". Cover near misses, not just obvious triggers;
     - **held out:** use prompts unlike skill examples. A pass must show the rule, not an example match;
