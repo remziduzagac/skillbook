@@ -4,6 +4,8 @@ All notable changes to skillbook, newest first. The format follows Keep a Change
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-01
+
 ### Added
 
 - essentials: the agent keeps its own working files, such as notes, test scripts and reports from helper agents, in a folder for the task under `.scribbles/` at the project's top folder, for example `.scribbles/2026-11-24-1530-offer-tests/`. The time in the name comes from the system clock. The folder holds its own ignore file, so nothing in it is committed, and the project's own ignore file is not edited. If you ask it to keep its workings to look at later, they stay there. Downloads, extracted archives and test copies still go in the harness's scratch folder or one system temporary folder.
